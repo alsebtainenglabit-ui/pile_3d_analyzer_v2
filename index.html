@@ -35,6 +35,15 @@ th{background:#f3f7f8;font-weight:600}tr.on td{background:var(--pri2)}.w{color:v
 .lg{display:flex;gap:14px;flex-wrap:wrap;padding:10px 16px;font-size:12px;color:var(--mut)}.dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-inline-end:5px}
 .note{font-size:11px;color:var(--mut);line-height:1.7;margin-top:8px}.toast{position:fixed;bottom:18px;inset-inline-start:18px;background:#34464f;color:#fff;padding:11px 15px;border-radius:8px;opacity:0;transition:.2s;pointer-events:none;z-index:9;max-width:80vw}.toast.show{opacity:1}
 #pa{display:none}
+.empty #s2,.empty #s3,.empty #s4,.empty #s5{display:none}#emptyNote{display:none;margin:10px 0 0;font-size:13px}.empty #emptyNote{display:block}
+.ctl .btn{align-self:flex-end}.ctl .btn:disabled{opacity:.45;cursor:not-allowed}
+#status ul{margin:6px 0 0;padding-inline-start:20px}.lnk{border:0;background:none;color:var(--pri);font-weight:700;text-decoration:underline;padding:0}
+.dlg{position:fixed;inset:0;background:#0007;display:grid;place-items:center;z-index:50;padding:16px}.dlg[hidden]{display:none}.dlg .box{background:#fff;border-radius:10px;max-width:460px;padding:20px;box-shadow:0 10px 40px #0004}.dlg h3{margin:0 0 8px;font-size:16px}.dlg p{margin:0;line-height:1.8}
+.f input.miss,.f select.miss{border-color:#e0a84a;background:#fffaf0}
+#mhint{margin:0 0 12px}#mhint[hidden]{display:none}
+.vbar{display:flex;align-items:center;gap:8px;padding:8px 16px;border-bottom:1px solid var(--line);background:#fff;position:sticky;top:0;z-index:6}
+.vbar .chips{margin:0;flex:1}.vbar .btn{padding:6px 12px;font-size:16px;line-height:1}.vpos{font-size:12px;color:var(--mut);white-space:nowrap}
+.chip .dot{margin-inline-end:6px}.viewer:focus-visible{outline:3px solid #4f6573;outline-offset:-3px}
 @media(max-width:800px){.grid{grid-template-columns:1fr 1fr}.viewer{height:400px}}
 @media print{@page{size:A4;margin:12mm}body{background:#fff}.app>*:not(#pa){display:none!important}#pa{display:block!important;font-size:11px}#pa .ph{display:flex;gap:12px;align-items:center;border-bottom:2px solid #34464f;padding-bottom:8px;margin-bottom:10px}#pa img.lo{height:48px;width:auto}#pa .pb{display:flex;flex-direction:column;align-items:center;gap:3px}#pa img.ln{height:20px;width:auto}#pa img.sn{width:100%;max-height:420px;object-fit:contain;border:1px solid #ccc;margin-top:8px}#pa td,#pa th{white-space:normal}}
 </style>
@@ -45,14 +54,14 @@ th{background:#f3f7f8;font-weight:600}tr.on td{background:var(--pri2)}.w{color:v
  <a class="brand a" href="https://alsebtain-eng.iq/" target="_blank" rel="noopener"><img class="bl" id="bLogoCo" alt="شعار شركة السبطين"><img class="bn" id="bNameCo" alt="شركة السبطين الهندسية الإنشائية"></a>
  <div class="mid"><h1 data-i="ttl"></h1><p data-i="sub"></p><div class="ctl">
   <label><span data-i="lang"></span><select id="selLang"><option value="ar">العربية</option><option value="en">English</option></select></label>
-  <label><span data-i="unit"></span><select id="selUnit"><option value="cm">cm</option><option value="m">m</option></select></label></div></div>
+  <label><span data-i="unit"></span><select id="selUnit"><option value="cm">cm</option><option value="m">m</option></select></label><button class="btn p" id="bNew" type="button" data-i="bNew"></button><button class="btn" id="bPdf" type="button" data-i="bPdf" disabled></button></div></div>
  <div class="brand b"><img class="bl s" id="bLogoAb" alt="ختم الأمانة العامة للعتبة الحسينية المقدسة"><img class="bn" id="bNameAb" alt="العتبة الحسينية المقدسة"></div>
 </header>
 
 <section class="sec" id="s1"><div class="sh"><h2 data-i="s1"></h2><p data-i="s1d"></p></div><div class="sb">
- <div class="drop"><input type="file" id="pdfFile" accept="application/pdf,.pdf"></div><div id="banner"></div></div></section>
+ <div class="drop"><input type="file" id="pdfFile" accept="application/pdf,.pdf"></div><div id="banner"></div><p class="note" id="emptyNote" data-i="emptyT"></p></div></section>
 
-<section class="sec" id="s2"><div class="sh"><h2 data-i="s2"></h2><p data-i="s2d"></p></div><div class="sb"><div id="log"></div></div></section>
+<section class="sec" id="s2"><div class="sh"><h2 data-i="s2"></h2><p data-i="s2d"></p></div><div class="sb"><div id="status"></div><div id="log"></div></div></section>
 
 <section class="sec" id="s3"><div class="sh"><h2 data-i="s3"></h2><p data-i="s3d"></p></div><div class="sb">
  <h3 data-i="hRep" style="margin-top:0"></h3>
@@ -61,6 +70,7 @@ th{background:#f3f7f8;font-weight:600}tr.on td{background:var(--pri2)}.w{color:v
   <div class="f"><label data-i="rProj"></label><input id="rProj"></div><div class="f"><label data-i="rStd"></label><input id="rStd"></div><div class="f"><label data-i="rEq"></label><input id="rEq"></div><div class="f"><label data-i="rConc"></label><input id="rConc"></div>
  </div>
  <div class="chips" id="chips"></div>
+ <div class="banner wr" id="mhint" hidden></div>
  <div class="grid">
   <div class="f"><label data-i="fId"></label><input id="fId"></div>
   <div class="f"><label><span data-i="fL"></span> (<span class="u"></span>)</label><input id="fL" type="number" step="any"></div>
@@ -78,19 +88,33 @@ th{background:#f3f7f8;font-weight:600}tr.on td{background:var(--pri2)}.w{color:v
   <div class="f"><label data-i="fdA"></label><input id="fdA" type="number" step="any"></div>
   <div class="f"><label data-i="fCls"></label><input id="fCls"></div>
  </div>
+ <div class="f" style="margin-top:10px;max-width:260px"><label data-i="fShape"></label><select id="fShape"></select></div>
+ <div class="grid" style="margin-top:10px"><div class="f"><label><span data-i="fD2"></span> (<span class="u"></span>)</label><input id="fD2" type="number" step="any"></div></div>
+ <h3 data-i="hRb"></h3>
+ <div class="grid">
+  <div class="f"><label><span data-i="fLr"></span> (<span class="u"></span>)</label><input id="fLr" type="number" step="any"></div>
+  <div class="f"><label data-i="fPm"></label><input id="fPm" type="number" step="any"></div>
+  <div class="f"><label data-i="fPt"></label><input id="fPt" type="number" step="any"></div>
+  <div class="f"><label><span data-i="fSp"></span> (<span class="u"></span>)</label><input id="fSp" type="number" step="any"></div>
+  <div class="f"><label data-i="fNb"></label><input id="fNb" type="number" step="1" min="0"></div>
+  <div class="f"><label><span data-i="fCv"></span> (<span class="u"></span>)</label><input id="fCv" type="number" step="any"></div>
+  <div class="f"><label data-i="fTt"></label><select id="fTt"></select></div>
+ </div>
  <div class="row"><button class="btn p" id="bSave" data-i="save"></button><button class="btn" id="bAdd" data-i="add"></button><button class="btn" id="bDel" data-i="del"></button></div>
  <p class="note" data-i="noteIn"></p></div></section>
 
 <section class="sec" id="s4"><div class="sh"><h2 data-i="s4"></h2><p data-i="s4d"></p></div><div class="sb"><div class="tw" id="res"></div><p class="note" data-i="noteRes"></p></div></section>
 
 <section class="sec" id="s5"><div class="sh"><h2 data-i="s5"></h2><p data-i="s5d"></p></div>
- <div class="viewer" id="viewer"><canvas id="cv"></canvas><div class="vl" id="vl"></div><div class="vm" id="vm" hidden></div></div>
+ <div class="vbar" id="vbar"><button class="btn" id="vPrev" type="button"></button><div class="chips" id="vchips"></div><button class="btn" id="vNext" type="button"></button><span class="vpos" id="vpos"></span></div>
+ <div class="viewer" id="viewer" tabindex="0"><canvas id="cv"></canvas><div class="vl" id="vl"></div><div class="vm" id="vm" hidden></div></div>
  <div class="lg" id="lg"></div>
- <div class="vc"><label><span data-i="vLevel"></span><input type="range" id="lvl" min="0" max="1000" value="500"><b id="lvlv"></b></label><label><span data-i="vOp"></span><select id="vOp"><option value="0" data-i="vSem"></option><option value="1" data-i="vOpq"></option></select></label><label><span data-i="vEx"></span><input type="range" id="exg" min="1" max="4" step=".5" value="1"><b id="exv">×1</b></label><button class="btn" id="bClose" data-i="vClose"></button><button class="btn" id="bReset" data-i="vReset"></button></div>
+ <div class="vc"><label><span data-i="vLevel"></span><input type="range" id="lvl" min="0" max="1000" value="500"><b id="lvlv"></b></label><label><span data-i="vOp"></span><select id="vOp"><option value="0" data-i="vSem"></option><option value="1" data-i="vOpq"></option></select></label><label><span data-i="vEx"></span><input type="range" id="exg" min="1" max="4" step=".5" value="1"><b id="exv">×1</b></label><label><span data-i="vRb"></span><select id="vRb"><option value="1" data-i="vShow"></option><option value="0" data-i="vHide"></option></select></label><label><span data-i="vSec"></span><select id="vSec"><option value="0" data-i="vFull"></option><option value="1" data-i="vHalf"></option></select></label><button class="btn" id="bClose" data-i="vClose"></button><button class="btn" id="bReset" data-i="vReset"></button></div>
  <p class="note" style="padding:0 16px 12px" data-i="vNote"></p>
  <div class="sb" style="border-top:1px solid var(--line)"><div class="row" style="margin-top:0;align-items:center">
   <label for="selExp" data-i="exp"></label><select id="selExp" style="padding:8px;border-radius:6px;border:1px solid #c6d3d8"></select><button class="btn p" id="bExp" data-i="expGo"></button></div></div></section>
 <div id="pa"></div>
+<div class="dlg" id="dlg" hidden><div class="box" role="dialog" aria-modal="true"><h3 id="dlgT"></h3><p id="dlgP"></p><div class="row"><button class="btn p" id="dlgOk" type="button"></button><button class="btn" id="dlgNo" type="button"></button></div></div></div>
 <footer class="ft"><span data-i="ft"></span> · <a href="https://alsebtain-eng.iq/" target="_blank" rel="noopener">alsebtain-eng.iq</a></footer>
 </div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
@@ -107,7 +131,7 @@ s1:['1 · استيراد التقرير','1 · Import report'],s1d:['اختر م
 s2:['2 · المعالجة والتحليل','2 · Processing & analysis'],s2d:['سجل الاستخراج مع التحقق الحسابي','Extraction log with computational checks'],
 s3:['3 · البيانات','3 · Data'],s3d:['راجع القيم المستخرجة أو عدّلها ثم احفظ','Review or edit extracted values, then save'],hRep:['بيانات التقرير','Report data'],
 rNo:['رقم التقرير','Report No.'],rDate:['تاريخ الفحص','Test date'],rProj:['المشروع','Project'],rStd:['المواصفة','Standard'],rEq:['جهاز الفحص','Test instrument'],rConc:['رتبة الخرسانة','Concrete grade'],
-fId:['رقم الركيزة','Pile ID'],fL:['طول الركيزة L','Pile length L'],fD:['القطر D','Diameter D'],fC:['سرعة الموجة c','Wave speed c'],fTb:['زمن انعكاس القاعدة المقاس t_b,m','Measured toe time t_b,m'],
+fId:['رقم الركيزة','Pile ID'],fL:['طول الركيزة L','Pile length L'],fD:['القطر D / العرض B','Diameter D / width B'],fC:['سرعة الموجة c','Wave speed c'],fTb:['زمن انعكاس القاعدة المقاس t_b,m','Measured toe time t_b,m'],
 fDef:['نوع الحالة','Condition'],fDepth:['عمق العيب x_d','Defect depth x_d'],fExt:['امتداد العيب ℓ / عرض الشق','Defect extent ℓ / crack width'],fR:['معامل الانعكاس R','Reflection coeff. R'],fdA:['تغير المقطع ΔA (%)','Section change ΔA (%)'],fCls:['التصنيف','Class'],
 save:['حفظ التعديلات','Save changes'],add:['إضافة ركيزة','Add pile'],del:['حذف الركيزة','Delete pile'],
 noteIn:['إن لم يرد R أو ΔA في التقرير تُستخدم قيم افتراضية موسومة بـ † للعرض فقط.','If R or ΔA is absent from the report, default values flagged † are used for display only.'],
@@ -123,19 +147,42 @@ wSign:['إشارة R/ΔA لا تناسب نوع الحالة','Sign of R/ΔA doe
 mLoad:['جارٍ قراءة الملف...','Reading file...'],mNoText:['لا يوجد نص قابل للاستخراج (ملف ممسوح؟ يلزم OCR). أدخل البيانات يدوياً.','No extractable text (scanned file? OCR needed). Enter data manually.'],
 mNoP:['لم تُعرف ركائز في النص؛ أدخل البيانات يدوياً.','No piles recognised in the text; enter data manually.'],mSave:['تم الحفظ وتحديث التحليل والمجسم','Saved; analysis and model updated'],
 mFail:['فشل قراءة الملف: ','Could not read file: '],mNo3d:['تعذر تحميل مكتبة الرسم ثلاثي الأبعاد (تحقق من الإنترنت أو WebGL). بقية الصفحة تعمل.','Could not load the 3D library (check internet/WebGL). The rest of the page works.'],
-vAss:['(قيمة افتراضية)','(default value)'],none:['لا يوجد','none'],fAz:['اتجاه العيب (زاوية °)','Defect azimuth (°)'],fNk:['اتجاه التخصر','Necking direction'],nkAll:['من كل الاتجاهات','All around'],nkOne:['من جهة واحدة','One side only'],fCw:['عرض الشق w (mm)','Crack width w (mm)'],fCd:['عمق الشق d (نحو المحور)','Crack depth d (radial)'],fCl:['طول الشق ℓ (قوس محيطي)','Crack length ℓ (arc)'],fVd:['قطر الفجوة Ø','Void diameter Ø'],fVo:['إزاحة مركز الفجوة e','Void centre offset e'],
+vAss:['(قيمة افتراضية)','(default value)'],none:['لا يوجد','none'],fShape:['شكل مقطع الركيزة','Pile cross-section'],shRound:['دائري','Round'],shRect:['مستطيل','Rectangular'],fD2:['الضلع الآخر H (للمستطيل)','Other side H (rectangular)'],
+hRb:['التسليح (يُدخل يدوياً ما لم يرد في التقرير)','Reinforcement (enter manually unless in the report)'],fLr:['طول قفص التسليح L_r','Cage length L_r'],fPm:['قطر الحديد الرئيسي φ_m (mm)','Main bar dia. φ_m (mm)'],fPt:['قطر حديد التري (الأطواق) φ_t (mm)','Tie / stirrup dia. φ_t (mm)'],fSp:['مسافة النشر (تباعد الأطواق) s','Tie spacing s'],fNb:['عدد الأسياخ الرئيسية n (اختياري)','Main bars n (optional)'],fCv:['الغطاء الخرساني c (اختياري)','Concrete cover c (optional)'],fTt:['نوع الأطواق','Tie type'],ttRing:['حلقات منفصلة','Ring ties'],ttSpi:['حلزوني (Spiral)','Spiral'],
+vRb:['التسليح','Rebar'],vShow:['إظهار','Show'],vHide:['إخفاء','Hide'],vSec:['المقطع','Section'],vFull:['كامل','Full'],vHalf:['نصف مقطع','Half section'],
+sR:['حسابات التسليح','Reinforcement calculations'],rbNote:['† قيمة افتراضية (n من نسبة تسليح 0.5% والغطاء 75 mm). التباعد الصافي = محيط مسار الأسياخ ÷ n − φ_m. ρ = A_s/A_c. الكتلة بكثافة 7850 kg/m³. الحدود المشار إليها (غطاء 50 mm، تباعد 75 mm، ρ 0.5–4%) حدود شائعة، فتحقق من الكود والمواصفة المعتمدة للمشروع.','† default (n from 0.5% ratio, cover 75 mm). Clear spacing = bar-path perimeter ÷ n − φ_m. ρ = A_s/A_c. Mass at 7850 kg/m³. The limits flagged (50 mm cover, 75 mm spacing, ρ 0.5–4%) are common values; verify against the project code/specification.'],
+wRbL:['طول القفص أكبر من طول الركيزة','Cage longer than the pile'],wRbS:['التباعد الصافي بين الأسياخ أقل من 75 mm','Clear bar spacing below 75 mm'],wRbC:['الغطاء أقل من 50 mm','Cover below 50 mm'],wRbP:['نسبة التسليح خارج 0.5%–4%','Reinforcement ratio outside 0.5%–4%'],wRbF:['لا تتسع الأسياخ في هذا القفص','Bars do not fit in this cage'],wRbX:['العيب يكشف التسليح (الغطاء غير كافٍ)','Defect exposes the steel (insufficient cover)'],
+fAz:['اتجاه العيب (زاوية °)','Defect azimuth (°)'],fNk:['اتجاه التخصر','Necking direction'],nkAll:['من كل الاتجاهات','All around'],nkOne:['من جهة واحدة','One side only'],fCw:['عرض الشق w (mm)','Crack width w (mm)'],fCd:['عمق الشق d (نحو المحور)','Crack depth d (radial)'],fCl:['طول الشق ℓ (قوس محيطي)','Crack length ℓ (arc)'],fVd:['قطر الفجوة Ø','Void diameter Ø'],fVo:['إزاحة مركز الفجوة e','Void centre offset e'],
 vLevel:['المستوى','Level'],vOp:['الشفافية','Opacity'],vSem:['شبه شفاف (يُظهر الداخل)','Semi-transparent (shows inside)'],vOpq:['معتم','Opaque'],vEx:['تكبير نصف القطر','Radial scale'],vClose:['تقريب على العيب','Zoom to defect'],vReset:['إعادة العرض','Reset view'],
 vNote:['اسحب للتدوير، زر الفأرة الأيمن للتحريك، العجلة للتقريب، والمنزلق للانتقال إلى أي مستوى. الزوايا 0° و90° و180° و270° مرسومة على رأس الركيزة. أبعاد الشق وقطر الفجوة واتجاه التخصر لا يحددها فحص PIT ولا يذكرها هذا التقرير؛ تُدخل من فحص تكميلي، وما لم يُدخل يظهر بقيم افتراضية †. تُرسم الأبعاد الدقيقة بحد أدنى بصري للرؤية.','Drag to rotate, right-drag to pan, wheel to zoom, slider to move to any level. Angles 0°/90°/180°/270° are drawn on the pile top. Crack size, void diameter and necking direction are not determined by PIT nor stated in this report; enter them from a supplementary test, otherwise defaults flagged † are drawn. Very fine features are drawn at a minimum visible size.'],
 sG:['هندسة العيب (الموقع والأبعاد)','Defect geometry (location & size)'],gLv:['المستوى x_d','Level x_d'],gAz:['الاتجاه °','Azimuth °'],gSz:['الأبعاد','Dimensions'],wVoid:['الفجوة تتجاوز مقطع الركيزة','Void exceeds the pile section'],wCrack:['عمق/طول الشق يتجاوز المقطع','Crack depth/length exceeds the section'],mm:['مكتوب','']
 };
-let lang='ar',unit='cm',piles=[],sel=0,rep={no:'',date:'',proj:'',std:''},logs=[],three=null;
+Object.assign(D,{bNew:['تحليل جديد','New analysis'],bPdf:['حفظ التقرير PDF','Save report PDF'],
+emptyT:['ابدأ برفع ملف تقرير PDF لبدء التحليل. جميع الحقول فارغة حتى يُرفع التقرير.','Upload a PDF report to start. All fields stay empty until a report is loaded.'],
+stTitle:['تقرير حالة البيانات','Data status report'],stOk:['✔ جميع البيانات المطلوبة للحسابات مكتملة.','✔ All data required for the calculations is complete.'],
+stBad:['⚠ التحليل غير مكتمل: بيانات ناقصة في التقرير. أدخلها يدوياً في القسم 3 لإكمال التحليل:','⚠ Analysis incomplete: data missing from the report. Enter it manually in section 3 to complete the analysis:'],
+stRb:['ℹ التسليح غير وارد في التقرير (اختياري): أدخله يدوياً لإكمال حسابات التسليح.','ℹ Reinforcement not in the report (optional): enter it manually to complete the rebar calculations.'],
+stRbPart:['⚠ بيانات التسليح ناقصة لإكمال حساباته، أدخلها يدوياً: ','⚠ Reinforcement data incomplete, enter manually: '],
+stRep:['ℹ حقول بيانات التقرير غير الواردة (لا تؤثر على الحسابات): ','ℹ Report fields not found (no effect on calculations): '],
+stNoP:['لم تُستخرج أي ركيزة من الملف. أضف ركيزة يدوياً (زر إضافة) وأدخل بياناتها لبدء الحسابات.','No pile was extracted from the file. Add a pile manually and enter its data to start the calculations.'],
+dlgT:['حفظ التقرير قبل المتابعة','Save the report before continuing'],
+dlgP:['يجب حفظ التحليل الحالي كتقرير PDF قبل المتابعة. يمكنك لاحقاً رفع هذا الملف لعرض التحليل كما هو وتعديل المدخلات يدوياً.','The current analysis must be saved as a PDF report before continuing. You can later upload this file to reopen the analysis as is and edit the inputs.'],
+dlgOk:['حفظ PDF ثم المتابعة','Save PDF and continue'],dlgNo:['إلغاء','Cancel'],
+mRestored:['تم استرجاع التحليل المحفوظ كما هو. يمكنك تعديل المدخلات يدوياً.','Saved analysis restored as is. You can edit the inputs manually.'],
+pdfWork:['جارٍ إنشاء ملف PDF...','Creating the PDF...'],pdfSaved:['تم حفظ التقرير PDF','Report PDF saved'],pdfFail:['تعذر إنشاء PDF: ','Could not create the PDF: ']});
+Object.assign(D,{vPick:['اختيار الركيزة','Select pile'],vPrevT:['الركيزة السابقة','Previous pile'],vNextT:['الركيزة التالية','Next pile'],
+mHint:['بيانات غير واردة في التقرير لهذه الركيزة (اختيارية، أدخلها يدوياً إن توفرت): ','Not found in the report for this pile (optional, enter manually if available): '],
+mHintRb:['التسليح غير وارد في التقرير (اختياري): أدخله لعرض الحديد وحسابات التسليح. ','No reinforcement data in the report (optional): enter it to show the rebar and its calculations. '],
+mHintDef:['القيم غير المعبأة تُحسب بقيم افتراضية †.','Fields left empty use default values †.']});
+let lang='ar',unit='cm',piles=[],sel=0,rep={no:'',date:'',proj:'',std:''},logs=[],three=null,loaded=false,savedCam=null;
 const t=k=>D[k]?D[k][lang==='ar'?0:1]:k,U=()=>unit==='m'?.01:1,fmt=(v,d=2)=>v==null||!isFinite(v)?'—':(+v).toFixed(d);
 const DEFS=['intact','necking','expansion','crack','void','broken'],COL={intact:'#9aaab4',necking:'#d49a3a',expansion:'#3c9cbd',crack:'#7b4fb0',void:'#2f3e4e',broken:'#c83d46'};
 const K0={necking:.64,expansion:1.44,void:.36,crack:.7,broken:0};
-const SAMPLE=[['P-01','intact',null,null],['P-02','necking',1150,'الفئة الثانية'],['P-03','expansion',1600,'الفئة الثانية'],['P-04','broken',1420,'الفئة الرابعة']].map((a,i)=>({id:a[0],L:2500,D:100,c:[4000,3960,4020,3850][i],tbm:null,defect:a[1],depth:a[2],ext:null,R:null,dA:null,cls:a[3]||''}));
+const SAMPLE=[['P-01','intact',null,null],['P-02','necking',1150,'الفئة الثانية'],['P-03','expansion',1600,'الفئة الثانية'],['P-04','broken',1420,'الفئة الرابعة']].map((a,i)=>({id:a[0],L:2500,D:100,c:[4000,3960,4020,3850][i],tbm:i===0?12.5:null,defect:a[1],depth:a[2],ext:null,R:null,dA:null,cls:a[3]||'',shape:'round',Lr:2500,pm:25.4,pt:19.05,sp:20,nb:8,cv:7.5,tt:'ring'}));
 /* ---------- engineering calculations (lengths in cm internally) ---------- */
-function calc(p){const o={w:[],def:p.defect!=='intact'};
+function calc(p){const o={w:[],def:p.defect!=='intact'},rect=p.shape==='rect',H2=rect?(p.D2>0?p.D2:p.D):p.D;
  if(!(p.L>0&&p.D>0&&p.c>0)){o.w.push('wInv');return o}
+ o.A=rect?p.D*H2:Math.PI*p.D*p.D/4;o.Deq=Math.sqrt(4*o.A/Math.PI);o.per=rect?2*(p.D+H2):Math.PI*p.D;o.mn=Math.min(p.D,H2);
  const Lm=p.L/100;o.tb=2*Lm/p.c*1000;
  if(p.tbm>0){o.ce=2*Lm/(p.tbm/1000);o.dc=(o.ce-p.c)/p.c*100;if(Math.abs(o.dc)>5)o.w.push('wCe')}
  if(p.c<2500||p.c>5500)o.w.push('wC');
@@ -145,14 +192,31 @@ function calc(p){const o={w:[],def:p.defect!=='intact'};
  let k;
  if(p.R!=null){if(Math.abs(p.R)>1||p.R===1){o.w.push('wR')}else{k=p.R<=-1?0:(1+p.R)/(1-p.R)}}
  else if(p.dA!=null&&p.dA>=-100)k=1+p.dA/100;
- if(d==='void'){ge.vd=p.vd??.4*p.D;ge.avd=p.vd==null;ge.vo=p.vo??0;if(k==null){k=Math.max(0,1-(ge.vd/p.D)**2);o.ak=p.vd==null}if(ge.vd/2+Math.abs(ge.vo)>p.D/2+1e-9)o.w.push('wVoid')}
+ if(d==='void'){ge.vd=p.vd??.4*o.mn;ge.avd=p.vd==null;ge.vo=p.vo??0;if(k==null){k=Math.max(0,1-(Math.PI*ge.vd*ge.vd/4)/o.A);o.ak=p.vd==null}if(ge.vd/2+Math.abs(ge.vo)>o.mn/2+1e-9)o.w.push('wVoid')}
  if(k==null){k=K0[d];o.ak=true}
- o.k=k;o.R=p.R!=null&&Math.abs(p.R)<1?p.R:(k-1)/(k+1);o.dA=(k-1)*100;o.Dd=p.D*Math.sqrt(k);
- if(p.ext!=null&&p.ext>=0)o.ext=p.ext;else{o.ext=d==='crack'?1:p.D;o.ae=true}
- if(d==='crack'){ge.cw=p.cw??.5;ge.cd=p.cd??.2*p.D;ge.cl=p.cl??.25*Math.PI*p.D;ge.ac=p.cw==null||p.cd==null||p.cl==null;if(ge.cd>p.D/2||ge.cl>Math.PI*p.D+1e-9)o.w.push('wCrack')}
- if(d==='necking'){ge.nk=p.nk||'all';ge.ank=!p.nk;if(ge.nk==='one'&&k<1){const f=1-k;let lo=0,hi=2*Math.PI;for(let i=0;i<50;i++){const m=(lo+hi)/2;if((m-Math.sin(m))/(2*Math.PI)<f)lo=m;else hi=m}ge.h=p.D/2*(1-Math.cos(lo/2))}}
+ o.k=k;o.R=p.R!=null&&Math.abs(p.R)<1?p.R:(k-1)/(k+1);o.dA=(k-1)*100;o.Dd=p.D*Math.sqrt(k);o.Dd2=H2*Math.sqrt(k);
+ if(p.ext!=null&&p.ext>=0)o.ext=p.ext;else{o.ext=d==='crack'?1:o.Deq;o.ae=true}
+ if(d==='crack'){ge.cw=p.cw??.5;ge.cd=p.cd??.2*o.mn;ge.cl=p.cl??.25*o.per;ge.ac=p.cw==null||p.cd==null||p.cl==null;if(ge.cd>o.mn/2||ge.cl>o.per+1e-9)o.w.push('wCrack')}
+ if(d==='necking'){ge.nk=p.nk||'all';ge.ank=!p.nk;if(ge.nk==='one'&&k<1){const f=1-k;let lo=0,hi=2*Math.PI;for(let i=0;i<50;i++){const m=(lo+hi)/2;if((m-Math.sin(m))/(2*Math.PI)<f)lo=m;else hi=m}ge.h=o.Deq/2*(1-Math.cos(lo/2))}}
  if(!o.ak&&((d==='expansion')!==(k>1)&&k!==1))o.w.push('wSign');
  return o}
+function calcRebar(p,c){if(!(p.Lr>0&&p.pm>0&&p.pt>0&&p.sp>0&&p.L>0&&p.D>0))return null;
+ const rect=p.shape==='rect',B=p.D,H=rect?(p.D2>0?p.D2:p.D):p.D,cv=p.cv>0?p.cv:7.5,pm=p.pm/10,pt=p.pt/10,Lr=Math.min(p.Lr,p.L),r={w:[],rect,cv,ac:!(p.cv>0),Lr,pm,pt,pmm:p.pm,ptm:p.pt,sp:p.sp,tt:p.tt==='spiral'&&!rect?'spiral':'ring'};
+ if(p.Lr>p.L)r.w.push('wRbL');
+ const Ac=rect?B*H:Math.PI*B*B/4;r.bB=B-2*cv-2*pt-pm;r.bH=H-2*cv-2*pt-pm;r.sB=B-2*cv-pt;r.sH=H-2*cv-pt;
+ if(!(r.bB>0&&r.bH>0)){r.w.push('wRbF');r.ok=false;return r}
+ const per=rect?2*(r.bB+r.bH):Math.PI*r.bB,ab=Math.PI*pm*pm/4;
+ r.n=p.nb>0?Math.round(p.nb):Math.max(rect?4:6,Math.ceil(.005*Ac/ab));r.an=!(p.nb>0);
+ r.cs=per/r.n-pm;r.As=r.n*ab;r.rho=r.As/Ac*100;
+ if(r.cs<0)r.w.push('wRbF');else if(r.cs*10<75)r.w.push('wRbS');
+ if(cv*10<50)r.w.push('wRbC');if(r.rho<.5||r.rho>4)r.w.push('wRbP');
+ r.mainLen=r.n*Lr/100;
+ if(r.tt==='spiral'){r.nt=Lr/p.sp;r.tieLen=r.nt*Math.sqrt((Math.PI*r.sB)**2+p.sp**2)/100}else{r.nt=Math.floor(Lr/p.sp)+1;r.tieLen=r.nt*(rect?2*(r.sB+r.sH):Math.PI*r.sB)/100}
+ r.kgM=ab*1e-4*r.mainLen*7850;r.kgT=Math.PI*pt*pt/4*1e-4*r.tieLen*7850;r.kg=r.kgM+r.kgT;
+ if(c&&c.def&&c.geo){const g=c.geo,out=Math.min(r.bB,r.bH)/2+pm/2+pt;
+  if(p.defect==='crack'&&g.cd>cv)r.w.push('wRbX');
+  else if(p.defect==='necking'&&c.k!=null&&(g.nk==='one'?(g.h!=null&&g.h>cv):(Math.min(B,H)*Math.sqrt(c.k)/2<out)))r.w.push('wRbX')}
+ r.ok=true;return r}
 /* ---------- PDF extraction ---------- */
 const NORM=s=>String(s||'').replace(/[\u0660-\u0669]/g,c=>c.charCodeAt(0)-1632).replace(/[\u06f0-\u06f9]/g,c=>c.charCodeAt(0)-1776).replace(/\u066b/g,'.').replace(/[\u2013\u2014\u2212]/g,'-').replace(/\s+/g,' ').trim();
 const toCm=(v,u)=>{v=+v;return u==='mm'?v/10:u==='m'?v*100:v};
@@ -165,8 +229,52 @@ const FIXL=w=>w.normalize('NFKC');
 function rtlFix(x){return x.split(/\s{3,}/).map(w=>w.trim().split(/\s+/).map(FIXL).reverse().join('')).reverse().join(' ').trim()}
 const ENDEF=[['broken',/\bbroken\b|\bseparat/i],['crack',/\bcrack/i],['void',/\bvoid\b|\bcavit/i],['necking',/\bneck/i],['expansion',/\bexpansion\b|\bbulge/i],['intact',/\bintact\b/i]];
 const ARDEF=[['broken',/\u0643\u0633\u0631|\u0627\u0646\u0641\u0635\u0627\u0644/],['crack',/\u062a\u0634\u0642\u0642|\u0634\u0642\u0648\u0642/],['void',/\u0641\u062c\u0648\u0629/],['necking',/\u062a\u062e\u0635\u0631/],['expansion',/\u0627\u0646\u062a\u0641\u0627\u062e/]];
+function exFields(s,tx,df){const gu=re=>{const q=s.match(re);return q?toCm(q[1],q[2].toLowerCase()):null},gt=re=>{const q=tx.match(re);return q?toCm(q[1],q[2].toLowerCase()):null},o={};
+ o.cw=gu(/crack\s*(?:width|opening|aperture)[^\d]{0,15}([\d.]+)\s*(mm|cm|m)\b/i);o.cl=gu(/crack\s*(?:length|extent|arc)[^\d]{0,15}([\d.]+)\s*(mm|cm|m)\b/i);o.cd=gu(/crack\s*(?:depth|penetration)[^\d]{0,15}([\d.]+)\s*(mm|cm|m)\b/i);
+ o.vd=gu(/(?:void|cavity)\s*(?:diameter|dia\.?|size)[^\d]{0,15}([\d.]+)\s*(mm|cm|m)\b/i)??gu(/(?:void|cavity)[^\d]{0,12}[\u00d8\u03a6\u2300]\s*([\d.]+)\s*(mm|cm|m)\b/i);
+ o.vo=gu(/(?:void|cavity)\s*(?:offset|eccentricity)[^\d]{0,15}([\d.]+)\s*(mm|cm|m)\b/i);
+ const az=s.match(/(?:azimuth|orientation|bearing)[^\d]{0,12}([\d.]+)\s*(?:\u00b0|deg)/i);if(az)o.az=+az[1];
+ if(df==='necking'){if(/unilateral|one[- ]sid|eccentric/i.test(s))o.nk='one';else if(/all[- ]around|symmetr|uniform|concentric/i.test(s))o.nk='all'}
+ if(/\b(round|circular)\b/i.test(tx))o.shape='round';else if(/\b(rectang\w*|square)\b/i.test(tx))o.shape='rect';
+ o.Lr=gt(/(?:cage|rebar|reinforcement|steel)\s*length[^\d]{0,15}([\d.]+)\s*(mm|cm|m)\b/i);
+ let q=tx.match(/(?:main|longitudinal|vertical)\s*(?:bars?|rebars?|reinforcement)?[^\d]{0,25}(?:dia\w*|\u00d8|\u03a6|\u03c6|\u2300)?\s*[:=]?\s*([\d.]+)\s*mm/i);if(q&&+q[1]>=6&&+q[1]<=40)o.pm=+q[1];
+ q=tx.match(/(?:stirrups?|ties?|hoops?|spiral)[^\d]{0,25}(?:dia\w*|\u00d8|\u03a6|\u03c6|\u2300)?\s*[:=]?\s*([\d.]+)\s*mm/i);if(q&&+q[1]>=6&&+q[1]<=20)o.pt=+q[1];
+ q=gt(/(?:spacing|pitch)[^\d]{0,15}([\d.]+)\s*(mm|cm|m)\b/i);if(q!=null&&q>=5&&q<=50)o.sp=q;
+ q=tx.match(/number\s*of\s*(?:main\s*)?bars[^\d]{0,10}(\d+)/i);if(q)o.nb=+q[1];
+ q=gt(/cover[^\d]{0,12}([\d.]+)\s*(mm|cm)\b/i);if(q!=null&&q>=2&&q<=15)o.cv=q;
+ Object.keys(o).forEach(k=>{if(o[k]==null)delete o[k]});return o}
+
+/* class finder: Roman numerals (any bracket direction/spacing) + Arabic ordinals; worst class wins */
+function findCls(all){const a=String(all||'').replace(/[\u0623\u0625\u0622]/g,'\u0627').replace(/\u06cc/g,'\u064a').replace(/\u0649/g,'\u064a').replace(/\u06a9/g,'\u0643'),rk={I:1,II:2,III:3,IV:4},found=[];
+ for(const m of a.matchAll(/[()\uFF08\uFF09]\s*(IV|III|II|I)\s*[()\uFF08\uFF09]/g))found.push(rk[m[1]]);
+ for(const m of a.matchAll(/\u0627\u0644\u0641\u0626\u0647|\u0627\u0644\u0641\u0626\u0629/g)){const seg=a.slice(m.index,m.index+45);
+  if(/\u0627\u0644\u0631\u0627\u0628\u0639\u0629/.test(seg))found.push(4);else if(/\u0627\u0644\u062b\u0627\u0644\u062b\u0629/.test(seg))found.push(3);else if(/\u0627\u0644\u062b\u0627\u0646\u064a\u0629/.test(seg))found.push(2);else if(/\u0627\u0644\u0627\u0648\u0644\u0649|\u0627\u0644\u0627\u0648\u0644\u064a/.test(seg))found.push(1)}
+ for(const m of a.matchAll(/\bclass\s*(IV|III|II|I)\b/gi))found.push(rk[m[1].toUpperCase()]);
+ return found.length?'Class '+['','I','II','III','IV'][Math.max(...found)]:''}
+
+/* ---------- reinforcement extraction (Arabic / English, mm or inch, any word order) ---------- */
+const ARN=s=>String(s||'').normalize('NFKC').replace(/[\u0623\u0625\u0622]/g,'\u0627').replace(/\u0649/g,'\u064a').replace(/\u06cc/g,'\u064a').replace(/\u06a9/g,'\u0643').replace(/[\u064b-\u065f\u0640]/g,'');
+function exRebar(tx){const ta=ARN(tx),o={},near=(i,a)=>a.length?Math.min(...a.map(j=>Math.abs(i-j))):1e9,pos=re=>[...ta.matchAll(re)].map(m=>m.index);
+ const MAIN=pos(/الطولي|الطوليه|الرئيسي|الرئيسيه|الاسياخ|اسياخ|main\s*(?:bars?|rebars?)|longitudinal|vertical\s*bars?/gi),TIE=pos(/الاطواق|اطواق|اتاري|اتارى|التاري|الكانات|كانات|عرضي|stirrups?|\bties?\b|hoops?|spiral|حلزون/gi);
+ const NUM='(\\d+\\s*[\\/\\u2044]\\s*\\d+|\\d+(?:\\.\\d+)?)',UN='(mm|\\u0645\\u0644\\u0645|\\u0645\\u0645|inch(?:es)?|in\\b|\\u0627\\u0646\\u062c|\\u0627\\u0646\\u0634|\\u0628\\u0648\\u0635\\u0647|\\u0628\\u0648\\u0635\\u0629|["\\u2033])',val=(n,u)=>{let v=n.includes('/')||n.includes('\u2044')?(([a,b])=>a/b)(n.split(/[\/\u2044]/).map(Number)):+n;return /^(mm|\u0645\u0644\u0645|\u0645\u0645)$/i.test(u)?v:v*25.4},cand=[];
+ for(const m of ta.matchAll(new RegExp(NUM+'\\s*'+UN,'gi')))cand.push({i:m.index,v:val(m[1],m[2])});
+ for(const m of ta.matchAll(new RegExp(UN+'\\s*'+NUM,'gi')))cand.push({i:m.index,v:val(m[2],m[1])});
+ const pickBy=(kw,lo,hi,skip)=>{let b=null;cand.forEach(c=>{if(c.v<lo||c.v>hi||c===skip)return;const d=near(c.i,kw);if(d<=90&&(!b||d<b.d))b={d,v:c.v,c}});return b};
+ const pm=pickBy(MAIN,10,40),pt=pickBy(TIE,6,22,pm&&pm.c);
+ if(pm)o.pm=+pm.v.toFixed(2);if(pt)o.pt=+pt.v.toFixed(2);
+ if(o.pm&&o.pt&&o.pm<o.pt){const q=o.pm;o.pm=o.pt;o.pt=q}
+ let q=ta.match(/(\d+)\s*(?:اسياخ|قضبان|bars?\b|rebars?)/i)||ta.match(/(?:عدد\s*(?:ال)?(?:اسياخ|قضبان)|number\s*of\s*(?:main\s*)?bars)[^\d]{0,12}(\d+)/i);if(!q)q=ta.match(/(?:اسياخ|قضبان)\s*(\d+)(?![\d.])/);if(q&&+q[1]>=3&&+q[1]<=60)o.nb=+q[1];
+ {const cs=[];for(const m of ta.matchAll(/(?:تباعد|مسافه|مسافة|spacing|pitch|c\s*\/\s*c|(?:^|\s)كل|@)[^\d]{0,15}(\d+(?:\.\d+)?)\s*(mm|cm|m|\u0645\u0644\u0645|\u0645\u0645|\u0633\u0645|\u0645)(?![a-z\u0600-\u06ff])/gi)){const ctx=ta.slice(Math.max(0,m.index-25),m.index+m[0].length+10);if(/صافي|clear|net\b/i.test(ctx))continue;const u=/^(mm|\u0645\u0644\u0645|\u0645\u0645)$/i.test(m[2])?'mm':/^(cm|\u0633\u0645)$/i.test(m[2])?'cm':'m',v=toCm(m[1],u);if(v>=5&&v<=50)cs.push({i:m.index,v})}
+  if(!cs.length)for(const m of ta.matchAll(/(mm|cm|\u0645\u0645|\u0633\u0645)\s*(\d+(?:\.\d+)?)\s*[^\d]{0,18}(?:تباعد|مسافه|مسافة|spacing|pitch)/gi)){const ctx=ta.slice(m.index,m.index+m[0].length+25);if(/صافي|clear|net\b/i.test(ctx))continue;const v=toCm(m[2],/^(mm|\u0645\u0645)$/i.test(m[1])?'mm':'cm');if(v>=5&&v<=50)cs.push({i:m.index,v})}
+  if(cs.length){cs.sort((a,b)=>near(a.i,TIE)-near(b.i,TIE));o.sp=cs[0].v}}
+ q=ta.match(/(?:cover|غطاء)[^\d]{0,20}(\d+(?:\.\d+)?)\s*(mm|cm|\u0645\u0644\u0645|\u0645\u0645|\u0633\u0645)/i);if(q){const v=toCm(q[1],/^(mm|\u0645\u0644\u0645|\u0645\u0645)$/i.test(q[2])?'mm':'cm');if(v>=2&&v<=15)o.cv=v}
+ q=ta.match(/(?:cage|rebar|reinforcement|steel)\s*length[^\d]{0,15}(\d+(?:\.\d+)?)\s*(mm|cm|m)\b/i)||ta.match(/طول\s*(?:ال)?(?:قفص|اقفاص|حديد|تسليح)[^\d]{0,15}(\d+(?:\.\d+)?)\s*(mm|cm|m|\u0645\u0645|\u0633\u0645|\u0645)(?![\u0600-\u06ff])/i);
+ if(q){const u=/^(mm|\u0645\u0645)$/i.test(q[2])?'mm':/^(cm|\u0633\u0645)$/i.test(q[2])?'cm':'m';o.Lr=toCm(q[1],u)}
+ else if(/كامل\s*طول|على\s*طول\s*(?:ال)?ركيز[ةه]|full\s*length|entire\s*length/i.test(ta)&&(o.pm||o.nb))o.full=true;
+ if(TIE.length&&/حلزون|spiral/i.test(ta)&&pos(/حلزون|spiral/gi).some(i=>near(i,TIE)<60))o.tt='spiral';
+ return o}
 function parseReport(tx,raw){const lg=[],g=(re,i=1)=>{const m=tx.match(re);return m?m[i]:null},r={};
- r.no=g(/\b([A-Z]{2,6}-\d{4}-\d{2,6})\b/)||g(/(?:report\s*(?:no\.?|number))\s*[:#]?\s*([A-Za-z0-9\-\/]+)/i);
+ r.no=g(/\b([A-Z]{2,6}-\d{4}-\d{2,6}(?:-R\d+)?)\b/)||g(/(?:report\s*(?:no\.?|number))\s*[:#]?\s*([A-Za-z0-9\-\/]+)/i);
  let d=g(/\bdate\b[^\d]{0,15}(\d{4}[-\/.]\d{1,2}[-\/.]\d{1,2}|\d{1,2}[-\/.]\d{1,2}[-\/.]\d{4})/i)||g(/\b(\d{4}-\d{2}-\d{2})\b/);
  if(d){const a=d.split(/[-\/.]/);if(a[0].length<4)a.reverse();d=a[0]+'-'+a[1].padStart(2,'0')+'-'+a[2].padStart(2,'0')}r.date=d;
  const pb=(raw||'').match(/\[([^\[\]]*[\u0600-\u06FF\uFB50-\uFEFF][^\[\]]*)\]/);
@@ -174,18 +282,21 @@ function parseReport(tx,raw){const lg=[],g=(re,i=1)=>{const m=tx.match(re);retur
  r.std=[...new Set((tx.match(/ASTM\s*D\s*\d+|JGJ\s*\d+(?:-\d{4})?/gi)||[]).map(s=>s.replace(/\s+/g,' ').toUpperCase()))].join(' / ');
  r.eq=g(/(TBT-P\d+\s+Pile\s+Integrity\s+Tester)/i)||g(/\b(TBT-P\d+)\b/);r.conc=g(/\b(C\d{2}\s*\(f'c\s*=\s*\d+\s*MPa\))/i)||g(/\b(C\d{2})\b/);
  [['no','rNo'],['date','rDate'],['proj','rProj'],['std','rStd'],['eq','rEq'],['conc','rConc']].forEach(([k,l])=>lg.push((r[k]?'✔ ':'✘ ')+t(l)+': '+(r[k]||t('none'))));
- const nm=(re,lo,hi)=>{const m=tx.match(re);return m&&+m[1]>=lo&&+m[1]<=hi?+m[1]:null};
- const gL=(nm(/([\d.]+)\s*m\b(?!\s*\/)/,3,100)??null),gDm=nm(/([\d.]+)\s*mm\b/,200,3000),gC=nm(/([\d.]+)\s*m\s*\/\s*s/,2000,6500);
- const ids=[],re=/\bP\s?-\s?(\d{2})\b/g;let m;while((m=re.exec(tx)))ids.push({id:'P-'+m[1],pos:m.index});
+ const nm=(re,lo,hi)=>{for(const m of tx.matchAll(new RegExp(re.source,'gi'))){if(+m[1]>=lo&&+m[1]<=hi)return+m[1]}return null};
+ const gL=(nm(/([\d.]+)\s*m\b(?!\s*\/)/,3,100)??null),gDm=nm(/([\d.]+)\s*mm\b/,200,3000)??(()=>{const q=ARN(tx).match(/(?:diameter|dia\.?|\u0627\u0644\u0642\u0637\u0631|\u0642\u0637\u0631)[^\d]{0,25}(\d+(?:\.\d+)?)\s*(mm|cm|m|\u0645\u0645|\u0633\u0645|\u0645)(?![\u0600-\u06ffa-z])/i);if(!q)return null;const u=/^(mm|\u0645\u0645)$/i.test(q[2])?'mm':/^(cm|\u0633\u0645)$/i.test(q[2])?'cm':'m',v=toCm(q[1],u)*10;return v>=200&&v<=3000?v:null})(),gC=nm(/([\d.]+)\s*m\s*\/\s*s/,2000,6500);
+ const rbx=exRebar(tx);const ids=[],re=/\bP\s?-\s?(\d{2})\b/g;let m;while((m=re.exec(tx)))ids.push({id:'P-'+m[1],pos:m.index});
  const occ={};ids.forEach((x,i)=>{const e=Math.min(i+1<ids.length?ids[i+1].pos:tx.length,x.pos+700);(occ[x.id]=occ[x.id]||[]).push(tx.slice(x.pos,e))});
  const ps=Object.keys(occ).sort().map(id=>{const row=occ[id][0],all=occ[id].join(' '),gn=re=>{const q=all.match(re);return q?+q[1]:null};
   const nums=[...row.replace(/^P\s?-\s?\d{2}/,'').matchAll(/\b\d+(?:\.\d+)?\b/g)].map(q=>+q[0]),vi=nums.findIndex(v=>v>=2000&&v<=6500),rowC=vi>=0?nums[vi]:null,rowD=vi>=0?(nums.slice(vi+1).find(v=>v>0&&v<=200)??null):null;
   let df=null;for(const[k,rx]of ENDEF)if(rx.test(all)){df=k;break}
   if(!df){const ar=all.replace(/\u06cc/g,'\u064a').replace(/\u06a9/g,'\u0643');for(const[k,rx]of ARDEF)if(rx.test(ar)){df=k;break}}df=df||'intact';
-  const dm=df==='intact'?null:(gn(/(?:@|\bat)\s*([\d.]+)\s*m\b/i)??rowD),L=gn(/\bL\s*=\s*([\d.]+)\s*m\b/i)??gL,cl=row.match(/\(\s*(IV|III|II|I)\s*\)/);
-  const p={id,L:L==null?0:L*100,D:gDm==null?0:gDm/10,c:gn(/\bC\s*=\s*([\d.]+)\s*m\s*\/\s*s/i)??rowC??gC??0,tbm:gn(/t_bottom\s*=\s*([\d.]+)\s*ms/i),defect:df,depth:dm==null?null:dm*100,ext:null,R:null,dA:null,cls:cl?'Class '+cl[1]:''};
+  const dm=df==='intact'?null:(gn(/(?:@|\bat)\s*([\d.]+)\s*m\b/i)??rowD),L=gn(/\bL\s*=\s*([\d.]+)\s*m\b/i)??gL,cl=findCls(all);
+  const p={id,L:L==null?0:L*100,D:gDm==null?0:gDm/10,c:gn(/\bC\s*=\s*([\d.]+)\s*m\s*\/\s*s/i)??rowC??gC??0,tbm:gn(/t_bottom\s*=\s*([\d.]+)\s*ms/i),defect:df,depth:dm==null?null:dm*100,ext:null,R:null,dA:null,cls:cl||''};const ex=exFields(all,tx,df);Object.assign(p,ex);for(const k of['pm','pt','sp','nb','cv','Lr','tt'])if(p[k]==null&&rbx[k]!=null)p[k]=rbx[k];if(p.Lr==null&&rbx.full&&p.L>0){p.Lr=p.L;lg.push('ℹ '+id+' · '+(lang==='ar'?'طول القفص = طول الركيزة (ورد أن التسليح على كامل الطول)':'cage length = pile length (report states full length)'))}const xf=Object.entries(ex).filter(([k])=>k!=='shape').map(([k,v])=>k+'='+(typeof v==='number'?+v.toFixed(2):v));if(xf.length)lg.push('✔ '+id+' · '+xf.join(' '));
+  if(!p.cls){p.cls=({intact:'Class I',necking:'Class II',expansion:'Class II',crack:'Class III',void:'Class III',broken:'Class IV'})[df]||'';if(p.cls)lg.push('ℹ '+id+' · '+(lang==='ar'?'التصنيف مستنتج من نوع العيب':'class inferred from defect type'))}
   const miss=[];if(!p.L)miss.push('L');if(!p.D)miss.push('D');if(!p.c)miss.push('c');if(df!=='intact'&&p.depth==null)miss.push('x_d');if(!p.cls)miss.push(t('fCls'));
-  lg.push((miss.length?'⚠ ':'✔ ')+id+' · '+t(df)+' · L='+fmt(p.L,1)+' D='+fmt(p.D,1)+' c='+fmt(p.c,0)+(p.depth!=null?' x_d='+fmt(p.depth,1):'')+(p.tbm?' t_b='+p.tbm:'')+(p.cls?' · '+p.cls:'')+' (cm, m/s, ms)'+(miss.length?' — '+(lang==='ar'?'غير مستخرج: ':'missing: ')+miss.join(', '):''));return p});
+  lg.push((miss.length?'⚠ ':'✔ ')+id+' · '+t(df)+' · L='+fmt(p.L,1)+' D='+fmt(p.D,1)+' c='+fmt(p.c,0)+(p.depth!=null?' x_d='+fmt(p.depth,1):'')+(p.tbm?' t_b='+p.tbm:'')+(p.cls?' · '+p.cls:'')+' (cm, m/s, ms)'+(miss.length?' — '+(lang==='ar'?'غير مستخرج (اختياري، يُدخل يدوياً): ':'missing (optional, enter manually): ')+miss.join(', '):''));return p});
+ {const q=ps[0]||{},f=[];if(q.nb)f.push('n='+q.nb);if(q.pm)f.push('Ø_m='+fmt(q.pm,2)+' mm');if(q.pt)f.push('Ø_t='+fmt(q.pt,2)+' mm');if(q.sp)f.push('s='+fmt(q.sp,1)+' cm');if(q.Lr)f.push('L_r='+fmt(q.Lr,1)+' cm');if(q.cv)f.push('c='+fmt(q.cv,1)+' cm');
+  lg.push(f.length?'✔ '+(lang==='ar'?'التسليح: ':'Rebar: ')+f.join(' · '):'ℹ '+t('mHintRb'))}
  return{rep:r,piles:ps,log:lg}}
 /* ---------- UI ---------- */
 function toast(s){const e=$('toast');e.textContent=s;e.classList.add('show');clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove('show'),3200)}
@@ -193,20 +304,33 @@ function banner(cls,txt){$('banner').innerHTML='<div class="banner '+cls+'" role
 function i18n(){document.documentElement.lang=lang;document.documentElement.dir=lang==='ar'?'rtl':'ltr';
  document.querySelectorAll('[data-i]').forEach(e=>e.textContent=t(e.dataset.i));document.querySelectorAll('[data-p]').forEach(e=>e.placeholder=t(e.dataset.p));
  document.querySelectorAll('.u').forEach(e=>e.textContent=unit);
+ $('vPrev').textContent=lang==='ar'?'›':'‹';$('vNext').textContent=lang==='ar'?'‹':'›';$('vPrev').title=$('vPrev').ariaLabel=t('vPrevT');$('vNext').title=$('vNext').ariaLabel=t('vNextT');$('vbar').setAttribute('aria-label',t('vPick'));
  $('fDef').innerHTML=DEFS.map(k=>`<option value="${k}">${esc(t(k))}</option>`).join('');
  {const v=$('fNk').value;$('fNk').innerHTML='<option value="">—</option><option value="all">'+esc(t('nkAll'))+'</option><option value="one">'+esc(t('nkOne'))+'</option>';$('fNk').value=v}
+ {const v=$('fShape').value||'round';$('fShape').innerHTML='<option value="round">'+esc(t('shRound'))+'</option><option value="rect">'+esc(t('shRect'))+'</option>';$('fShape').value=v;const w=$('fTt').value||'ring';$('fTt').innerHTML='<option value="ring">'+esc(t('ttRing'))+'</option><option value="spiral">'+esc(t('ttSpi'))+'</option>';$('fTt').value=w}
  const ev=$('selExp').value||'0';$('selExp').innerHTML=['e1','e2','e3','e4','e5'].map((k,i)=>`<option value="${i}">${esc(t(k))}</option>`).join('');$('selExp').value=ev;
  $('lg').innerHTML=DEFS.map(k=>`<span><i class="dot" style="background:${COL[k]}"></i>${esc(t(k))}</span>`).join('')}
+const fracIn=v=>{const q=v/25.4*8,k=Math.round(q);if(k<=0||Math.abs(q-k)>.1)return'';const w=Math.floor(k/8),r=k%8,g=(a,b)=>b?g(b,a%b):a,d=r?g(r,8):8;return(w?w+(r?' ':''):'')+(r?(r/d)+'/'+(8/d):'')+'″'},diaS=v=>{const f=fracIn(v);return fmt(v,Math.abs(v-Math.round(v))<.05?0:2)+(f?' ('+f+')':'')};
 const dv=v=>v==null?'':+(v*U()).toFixed(4),sv=id=>{const v=$(id).value;return v===''?null:+v},lv=id=>{const v=sv(id);return v==null?null:v/U()};
 function fillForm(){const p=piles[sel];['rNo:no','rDate:date','rProj:proj','rStd:std','rEq:eq','rConc:conc'].forEach(s=>{const[a,b]=s.split(':');$(a).value=rep[b]||''});
- if(!p)return;$('fId').value=p.id;$('fL').value=dv(p.L);$('fD').value=dv(p.D);$('fC').value=p.c??'';$('fTb').value=p.tbm??'';$('fDef').value=p.defect;$('fDepth').value=dv(p.depth);$('fExt').value=dv(p.ext);$('fR').value=p.R??'';$('fdA').value=p.dA??'';$('fCls').value=p.cls||'';$('fAz').value=p.az??'';$('fNk').value=p.nk||'';$('fCw').value=p.cw==null?'':+(p.cw*10).toFixed(3);$('fCd').value=dv(p.cd);$('fCl').value=dv(p.cl);$('fVd').value=dv(p.vd);$('fVo').value=dv(p.vo)}
+ if(!p){clearPileForm();markMissing(null);return}$('fId').value=p.id;$('fL').value=p.L>0?dv(p.L):'';$('fD').value=p.D>0?dv(p.D):'';$('fC').value=p.c>0?p.c:'';$('fTb').value=p.tbm??'';$('fDef').value=p.defect;$('fDepth').value=dv(p.depth);$('fExt').value=dv(p.ext);$('fR').value=p.R??'';$('fdA').value=p.dA??'';$('fCls').value=p.cls||'';$('fAz').value=p.az??'';$('fNk').value=p.nk||'';$('fCw').value=p.cw==null?'':+(p.cw*10).toFixed(3);$('fCd').value=dv(p.cd);$('fCl').value=dv(p.cl);$('fVd').value=dv(p.vd);$('fVo').value=dv(p.vo);$('fShape').value=p.shape||'round';$('fD2').value=dv(p.D2);$('fLr').value=dv(p.Lr);$('fPm').value=p.pm??'';$('fPt').value=p.pt??'';$('fSp').value=dv(p.sp);$('fNb').value=p.nb??'';$('fCv').value=dv(p.cv);$('fTt').value=p.tt||'ring';markMissing(p)}
 function readForm(){rep={no:$('rNo').value,date:$('rDate').value,proj:$('rProj').value,std:$('rStd').value,eq:$('rEq').value,conc:$('rConc').value};
- return{id:$('fId').value.trim()||'P-NEW',L:lv('fL')??0,D:lv('fD')??0,c:sv('fC')??0,tbm:sv('fTb'),defect:$('fDef').value,depth:lv('fDepth'),ext:lv('fExt'),R:sv('fR'),dA:sv('fdA'),cls:$('fCls').value,az:sv('fAz'),nk:$('fNk').value||null,cw:sv('fCw')==null?null:sv('fCw')/10,cd:lv('fCd'),cl:lv('fCl'),vd:lv('fVd'),vo:lv('fVo')}}
-function chips(){$('chips').innerHTML=piles.map((p,i)=>`<button class="chip ${i===sel?'on':''}" data-i="${i}">${esc(p.id)}</button>`).join('');
- document.querySelectorAll('.chip').forEach(b=>b.onclick=()=>{sel=+b.dataset.i;refresh()})}
+ return{id:$('fId').value.trim()||'P-NEW',L:lv('fL')??0,D:lv('fD')??0,c:sv('fC')??0,tbm:sv('fTb'),defect:$('fDef').value,depth:lv('fDepth'),ext:lv('fExt'),R:sv('fR'),dA:sv('fdA'),cls:$('fCls').value,az:sv('fAz'),nk:$('fNk').value||null,cw:sv('fCw')==null?null:sv('fCw')/10,cd:lv('fCd'),cl:lv('fCl'),vd:lv('fVd'),vo:lv('fVo'),shape:$('fShape').value,D2:lv('fD2'),Lr:lv('fLr'),pm:sv('fPm'),pt:sv('fPt'),sp:lv('fSp'),nb:sv('fNb'),cv:lv('fCv'),tt:$('fTt').value}}
+
+function gaps(p){const g=[];if(!p)return g;if(!(p.L>0))g.push('fL');if(!(p.D>0))g.push('fD');if(!(p.c>0))g.push('fC');if(p.defect!=='intact'&&p.depth==null)g.push('fDepth');
+ const rb=[['Lr','fLr'],['pm','fPm'],['pt','fPt'],['sp','fSp']],has=rb.filter(([k])=>p[k]>0);if(has.length&&has.length<rb.length)rb.forEach(([k,id])=>{if(!(p[k]>0))g.push(id)});return g}
+function markMissing(p){document.querySelectorAll('.f .miss').forEach(e=>e.classList.remove('miss'));const g=gaps(p),h=$('mhint');
+ g.forEach(id=>$(id)&&$(id).classList.add('miss'));const noRb=p&&!(p.Lr>0||p.pm>0||p.pt>0||p.sp>0);
+ if(!p||(!g.length&&!noRb)){h.hidden=true;return}
+ h.hidden=false;h.textContent=(g.length?t('mHint')+g.map(k=>t(k)).join('، ')+'. ':'')+(noRb?t('mHintRb'):'')+t('mHintDef')}
+function applyForm(){if(!piles[sel])return;piles[sel]=readForm();chips();results();build3d();markMissing(piles[sel]);renderStatus();persist()}
+function chips(){const h=piles.map((p,i)=>`<button type="button" class="chip ${i===sel?'on':''}" data-i="${i}" aria-pressed="${i===sel}"><i class="dot" style="background:${COL[p.defect]||'#999'}"></i>${esc(p.id)}${gaps(p).length?' ⚠':''}</button>`).join('');
+ ['chips','vchips'].forEach(id=>$(id).innerHTML=h);document.querySelectorAll('#chips .chip,#vchips .chip').forEach(b=>b.onclick=()=>pick(+b.dataset.i));
+ $('vpos').textContent=piles.length?(sel+1)+' / '+piles.length:'';$('vPrev').disabled=$('vNext').disabled=piles.length<2}
+function pick(i){if(!piles.length)return;sel=(i+piles.length)%piles.length;fillForm();chips();results();build3d();persist()}
 function results0(){const h=['fId','cTb','cTd','cCe','cB','cDA','cDd','cEx','cChk'].map(k=>`<th>${esc(t(k))}</th>`).join('');
  $('res').innerHTML='<table><thead><tr>'+h+'</tr></thead><tbody>'+piles.map((p,i)=>{const c=calc(p),f=U(),ak=c.ak?' †':'',ae=c.ae?' †':'';
-  return`<tr class="${i===sel?'on':''}"><td><b>${esc(p.id)}</b> · ${esc(t(p.defect))}</td><td>${fmt(c.tb,3)}</td><td>${fmt(c.td,3)}</td><td>${c.ce?fmt(c.ce,0)+' ('+fmt(c.dc,1)+'%)':'—'}</td><td>${c.def?fmt(c.k,3)+ak:'1.000'}</td><td>${c.def?fmt(c.dA,1)+ak:'0.0'}</td><td>${c.def?fmt(c.Dd*f,2)+' '+unit+ak:'—'}</td><td>${c.def?fmt(c.ext*f,2)+' '+unit+ae:'—'}</td><td class="${c.w.length?'w':'g'}">${c.w.length?c.w.map(w=>esc(t(w))).join('; '):'✔ '+esc(t('ok'))}</td></tr>`}).join('')+'</tbody></table>'}
+  return`<tr class="${i===sel?'on':''}"><td><b>${esc(p.id)}</b> · ${esc(t(p.defect))}</td><td>${fmt(c.tb,3)}</td><td>${fmt(c.td,3)}</td><td>${c.ce?fmt(c.ce,0)+' ('+fmt(c.dc,1)+'%)':'—'}</td><td>${c.def?fmt(c.k,3)+ak:'1.000'}</td><td>${c.def?fmt(c.dA,1)+ak:'0.0'}</td><td>${c.def?(p.shape==='rect'?fmt(c.Dd*f,2)+'×'+fmt(c.Dd2*f,2):fmt(c.Dd*f,2))+' '+unit+ak:'—'}</td><td>${c.def?fmt(c.ext*f,2)+' '+unit+ae:'—'}</td><td class="${c.w.length?'w':'g'}">${c.w.length?c.w.map(w=>esc(t(w))).join('; '):'✔ '+esc(t('ok'))}</td></tr>`}).join('')+'</tbody></table>'}
 function geoTable(){const L=piles.filter(p=>p.defect!=='intact'&&p.depth!=null).map(p=>{const c=calc(p),g=c.geo;if(!g)return'';const f=U(),a=x=>fmt(x*f,unit==='m'?3:2)+' '+unit;let ds;
  if(p.defect==='crack')ds=`w=${fmt(g.cw*10,1)} mm · d=${a(g.cd)} · ℓ=${a(g.cl)}${g.ac?' †':''}`;
  else if(p.defect==='void')ds=`Ø=${a(g.vd)}${g.avd?' †':''} · e=${a(g.vo)}`;
@@ -215,43 +339,70 @@ function geoTable(){const L=piles.filter(p=>p.defect!=='intact'&&p.depth!=null).
  const az=(p.defect==='crack'||p.defect==='void'||(p.defect==='necking'&&g.nk==='one'))?fmt(g.az,0)+'°'+(g.aaz?' †':''):'—';
  return`<tr><td><b>${esc(p.id)}</b> · ${esc(t(p.defect))}</td><td>${a(p.depth)}</td><td>${az}</td><td>${esc(ds)}</td></tr>`}).join('');
  return L?`<h3>${esc(t('sG'))}</h3><table><thead><tr><th>${esc(t('fId'))}</th><th>${esc(t('gLv'))}</th><th>${esc(t('gAz'))}</th><th>${esc(t('gSz'))}</th></tr></thead><tbody>${L}</tbody></table>`:''}
-function results(){results0();$('res').innerHTML+=geoTable()}
-function refresh(){if(sel>=piles.length)sel=Math.max(0,piles.length-1);document.querySelectorAll('.u').forEach(e=>e.textContent=unit);$('log').innerHTML=logs.map(esc).join('<br>')||'—';fillForm();chips();results();build3d()}
+function rebTable(){const f=U(),a=x=>fmt(x*f,unit==='m'?3:1)+' '+unit;const L=piles.map(p=>{const c=calc(p),r=calcRebar(p,c);if(!r)return'';const wr=r.w.map(w=>esc(t(w))).join('; ');
+ return`<tr><td><b>${esc(p.id)}</b></td><td>${r.n}${r.an?' †':''}Ø${diaS(r.pmm)}</td><td>${fmt(r.As,1)}</td><td>${fmt(r.rho,2)}</td><td>${r.ok?(r.rect?a(r.bB)+'×'+a(r.bH):a(r.bB)):'—'}</td><td>${r.ok?fmt(r.cs*10,0):'—'}</td><td>${esc(t(r.tt==='spiral'?'ttSpi':'ttRing'))} Ø${diaS(r.ptm)}@${a(r.sp)}</td><td>${r.ok?fmt(r.nt,r.tt==='spiral'?1:0):'—'}</td><td>${r.ok?fmt(r.mainLen,1)+' / '+fmt(r.tieLen,1):'—'}</td><td>${r.ok?fmt(r.kg,0):'—'}</td><td>${a(r.cv)}${r.ac?' †':''}</td><td class="${r.w.length?'w':'g'}">${r.w.length?wr:'✔ '+esc(t('ok'))}</td></tr>`}).join('');
+ const h=['fId','n × Ø_m','A_s (cm²)','ρ (%)','Ø_bars','s_clear (mm)','fTt','N_ties','L_main / L_tie (m)','kg','fCv','cChk'].map(k=>`<th>${esc(D[k]?t(k):k)}</th>`).join('');
+ return L?`<h3>${esc(t('sR'))}</h3><table><thead><tr>${h}</tr></thead><tbody>${L}</tbody></table><p class="note">${esc(t('rbNote'))}</p>`:''}
+function results(){results0();$('res').innerHTML+=geoTable()+rebTable()}
+function refresh(){if(sel>=piles.length)sel=Math.max(0,piles.length-1);document.querySelectorAll('.u').forEach(e=>e.textContent=unit);$('log').innerHTML=logs.map(esc).join('<br>')||'—';fillForm();chips();results();build3d();document.body.classList.toggle('empty',!loaded);$('bPdf').disabled=!loaded;renderStatus();persist()}
 /* ---------- 3D model ---------- */
 async function init3d(){try{const TH=await import('three'),{OrbitControls}=await import('https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/controls/OrbitControls.js');
- const cv=$('cv'),r=new TH.WebGLRenderer({canvas:cv,antialias:true,alpha:true,preserveDrawingBuffer:true}),sc=new TH.Scene(),cam=new TH.PerspectiveCamera(35,1,.1,500);cam.position.set(26,12,30);
- const ct=new OrbitControls(cam,cv);ct.minDistance=1;ct.enablePan=true;cv.style.touchAction='none';ct.maxDistance=90;sc.add(new TH.HemisphereLight(0xffffff,0x6f8794,2.1));const dl=new TH.DirectionalLight(0xffffff,2);dl.position.set(15,25,18);sc.add(dl);
+ const cv=$('cv'),r=new TH.WebGLRenderer({canvas:cv,antialias:true,alpha:true,preserveDrawingBuffer:true}),sc=new TH.Scene(),cam=new TH.PerspectiveCamera(35,1,.1,500);cam.position.set(26,12,30);r.localClippingEnabled=true;r.toneMapping=TH.ACESFilmicToneMapping;r.toneMappingExposure=1.1;
+ const ct=new OrbitControls(cam,cv);ct.minDistance=1;ct.enablePan=true;cv.style.touchAction='none';ct.maxDistance=90;sc.add(new TH.HemisphereLight(0xffffff,0x6f8794,2.1));const dl=new TH.DirectionalLight(0xffffff,2);dl.position.set(15,25,18);sc.add(dl);const dl2=new TH.DirectionalLight(0xdfe8ee,.9);dl2.position.set(-18,6,-14);sc.add(dl2);
  const gr=new TH.GridHelper(30,30,0xb7c5cc,0xdbe4e8);gr.position.y=-11.6;sc.add(gr);
- three={TH,r,sc,cam,ct,g:null,draw(){r.render(sc,cam)}};ct.addEventListener('change',three.draw);
+ three={TH,r,sc,cam,ct,g:null,draw(){r.render(sc,cam)}};three.tex=concTex(TH);three.tex.userData.keep=true;ct.addEventListener('change',three.draw);ct.addEventListener('change',persist);if(savedCam){try{cam.position.fromArray(savedCam.p);ct.target.fromArray(savedCam.t);ct.update()}catch(e){}}
  const fit=()=>{const w=$('viewer').clientWidth,h=$('viewer').clientHeight;if(!w||!h)return;r.setPixelRatio(Math.min(devicePixelRatio,2));r.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix();three.draw()};
  new ResizeObserver(fit).observe($('viewer'));fit();build3d()}catch(e){console.error(e);$('vm').hidden=false;$('vm').textContent=t('mNo3d')}}
 function label(TH,txt,wpx){wpx=wpx||160;const c=document.createElement('canvas');c.width=wpx;c.height=40;const x=c.getContext('2d');x.font='bold '+(wpx>300?18:22)+'px Arial';x.fillStyle='#25414b';x.textAlign='center';x.fillText(txt,wpx/2,28);
  const s=new TH.Sprite(new TH.SpriteMaterial({map:new TH.CanvasTexture(c),transparent:true,depthTest:false}));s.scale.set(wpx/40,1,1);s.renderOrder=5;return s}
+function concTex(TH){const c=document.createElement('canvas');c.width=c.height=256;const x=c.getContext('2d');x.fillStyle='#b8bbbc';x.fillRect(0,0,256,256);
+ for(let i=0;i<7000;i++){const v=140+Math.random()*90|0;x.fillStyle=`rgba(${v},${v},${v},.35)`;x.fillRect(Math.random()*256,Math.random()*256,1+Math.random()*2,1+Math.random()*2)}
+ for(let i=0;i<70;i++){x.fillStyle='rgba(55,55,55,.3)';x.beginPath();x.arc(Math.random()*256,Math.random()*256,.7+Math.random()*1.7,0,7);x.fill()}
+ const t=new TH.CanvasTexture(c);t.wrapS=t.wrapT=TH.RepeatWrapping;return t}
 function build3d(){if(!three)return;const{TH,sc}=three,p=piles[sel];
- if(three.g){sc.remove(three.g);three.g.traverse(o=>{o.geometry?.dispose();if(o.material){o.material.map?.dispose();o.material.dispose()}})}
+ if(three.g){sc.remove(three.g);three.g.traverse(o=>{o.geometry?.dispose();if(o.material){const m=o.material;if(m.map&&!m.map.userData.keep)m.map.dispose();m.dispose()}})}
  const g=three.g=new TH.Group();sc.add(g);three.focus=null;
  if(!p||!(p.L>0&&p.D>0)){three.draw();return}
- const c=calc(p),ge=c.geo||{},d=p.defect,H=22,yT=11,uc=H/p.L,ex=+$('exg').value||1,R0=Math.max(.05,p.D/2*uc*ex),yOf=x=>yT-x*uc,op=$('vOp').value==='1'?1:.5,A=(ge.az||0)*Math.PI/180;
+ const c=calc(p),ge=c.geo||{},d=p.defect,H=22,yT=11,uc=H/p.L,ex=+$('exg').value||1,rect=p.shape==='rect',Bu=Math.max(.05,p.D/2*uc*ex),Hu=Math.max(.05,(rect?(p.D2>0?p.D2:p.D):p.D)/2*uc*ex),R0=rect?Math.hypot(Bu,Hu):Bu,yOf=x=>yT-x*uc,op=$('vOp').value==='1'?1:.5,A=(ge.az||0)*Math.PI/180,hs=$('vSec').value==='1';
  $('exv').textContent='×'+ex;
  const pt=(r,ph,x)=>new TH.Vector3(r*Math.cos(ph),yOf(x),r*Math.sin(ph));
  const has=!!(c.def&&p.depth!=null&&c.td!=null),x0=p.depth||0;
- const half=Math.max(c.ext||0,p.L/120)/2,edge=Math.max(half*.5,p.L/300),hwc=Math.max((ge.cw||0)/2,.03/uc),halfA=ge.cl?Math.min(Math.PI,ge.cl/(p.D/2)/2):0,cdU=(ge.cd||0)*uc*ex,sq=Math.sqrt(Math.max(0,c.k??1));
+ const half=Math.max(c.ext||0,p.L/120)/2,edge=Math.max(half*.5,p.L/300),hwc=Math.max((ge.cw||0)/2,.03/uc),halfA=ge.cl?Math.min(Math.PI,ge.cl/((c.Deq||p.D)/2)/2):0,cdU=(ge.cd||0)*uc*ex,sq=Math.sqrt(Math.max(0,c.k??1));
+ const baseR=ph=>rect?Math.min(Bu/Math.max(1e-6,Math.abs(Math.cos(ph))),Hu/Math.max(1e-6,Math.abs(Math.sin(ph)))):Bu,sup=rect?Bu*Math.abs(Math.cos(A))+Hu*Math.abs(Math.sin(A)):Bu;
  const bw=x=>{const q=Math.abs(x-x0);return q<=half?1:q<half+edge?.5*(1+Math.cos(Math.PI*(q-half)/edge)):0};
  const inCrack=(x,ph)=>d==='crack'&&Math.abs(x-x0)<=hwc&&Math.abs(Math.atan2(Math.sin(ph-A),Math.cos(ph-A)))<=halfA;
- const rad=(x,ph)=>{if(!has)return R0;
-  if(d==='expansion')return R0*(1+(sq-1)*bw(x));
-  if(d==='necking'){const w=bw(x);if(ge.nk==='one'&&ge.h!=null){const cs=Math.cos(ph-A);return cs>1e-6?Math.min(R0,Math.max(.02,R0-w*ge.h*uc*ex)/cs):R0}return R0*(1+(sq-1)*w)}
-  if(d==='crack')return inCrack(x,ph)?Math.max(.02,R0-cdU):R0;return R0};
- const base=new TH.Color(0x9eafb9),cc=new TH.Color(COL[d]||0x9eafb9);
- const tint=(x,ph)=>{let t=0;if(has){if(d==='crack')t=inCrack(x,ph)?1:0;else if(d==='necking'||d==='expansion')t=bw(x)*.75;if(d==='necking'&&ge.nk==='one'&&Math.cos(ph-A)<=0)t=0}return base.clone().lerp(cc,t)};
+ const rad=(x,ph)=>{const r=baseR(ph)*(1+(rect?.004:.012)*(Math.sin(ph*7+x*.05)*.5+Math.sin(ph*13-x*.11+1.3)*.3+Math.sin(ph*29+x*.3)*.2));if(!has)return r;
+  if(d==='expansion')return r*(1+(sq-1)*bw(x));
+  if(d==='necking'){const w=bw(x);if(ge.nk==='one'&&ge.h!=null){const cs=Math.cos(ph-A);return cs>1e-6?Math.min(r,Math.max(.02,sup-w*ge.h*uc*ex)/cs):r}return r*(1+(sq-1)*w)}
+  if(d==='crack')return inCrack(x,ph)?Math.max(.02,r-cdU):r;return r};
+ const base=new TH.Color(0xdfe3e5),cc=new TH.Color(COL[d]||0x9eafb9);
+ const tint=(x,ph)=>{let t=0;if(has){if(d==='crack')t=inCrack(x,ph)?1:0;else if(d==='necking'||d==='expansion')t=bw(x)*.6;if(d==='necking'&&ge.nk==='one'&&Math.cos(ph-A)<=0)t=0}return base.clone().lerp(cc,t)};
  const xsOf=(a,b)=>{const s=new Set();for(let i=0;i<=360;i++)s.add(a+(b-a)*i/360);if(has){const m=d==='crack'?[x0-hwc*1.02,x0-hwc,x0,x0+hwc,x0+hwc*1.02]:[];if(d==='necking'||d==='expansion')for(let i=-40;i<=40;i++)m.push(x0+i/40*(half+edge));m.forEach(v=>{if(v>=a&&v<=b)s.add(v)})}return[...s].sort((u,v)=>u-v)};
- const mat=o=>new TH.MeshStandardMaterial({vertexColors:true,roughness:.85,side:TH.DoubleSide,transparent:o<1,opacity:o,depthWrite:o>=1});
- const S=144,body=(a,b,m,dy)=>{const xs=xsOf(a,b),pos=[],col=[],idx=[];xs.forEach(x=>{for(let j=0;j<=S;j++){const ph=j/S*2*Math.PI,r=Math.max(.02,rad(x,ph)),k2=tint(x,ph);pos.push(r*Math.cos(ph),yOf(x)+dy,r*Math.sin(ph));col.push(k2.r,k2.g,k2.b)}});
-  for(let i=0;i<xs.length-1;i++)for(let j=0;j<S;j++){const q=i*(S+1)+j,w=q+S+1;idx.push(q,q+1,w,w,q+1,w+1)}
-  const bg=new TH.BufferGeometry();bg.setAttribute('position',new TH.Float32BufferAttribute(pos,3));bg.setAttribute('color',new TH.Float32BufferAttribute(col,3));bg.setIndex(idx);bg.computeVertexNormals();g.add(new TH.Mesh(bg,m));
-  for(const x of[a,b]){const dk=new TH.Mesh(new TH.CircleGeometry(Math.max(.02,rad(x,0)),S),new TH.MeshStandardMaterial({color:0xb9c6cd,side:TH.DoubleSide,transparent:m.transparent,opacity:m.opacity,depthWrite:false}));dk.rotation.x=-Math.PI/2;dk.position.y=yOf(x)+dy;g.add(dk)}};
+ const S=144,angs=[];for(let j=0;j<=S;j++)angs.push(j/S*2*Math.PI);
+ if(rect){const a=Math.atan2(Hu,Bu);[a,Math.PI-a,Math.PI+a,2*Math.PI-a].forEach(v=>angs.push(v-1e-3,v+1e-3));angs.sort((u,v)=>u-v)}
+ const mat=o=>new TH.MeshStandardMaterial({vertexColors:true,map:three.tex,bumpMap:three.tex,bumpScale:1.2,roughness:.92,metalness:0,side:TH.DoubleSide,transparent:o<1,opacity:o,depthWrite:o>=1});
+ const capG=x=>{if(!rect)return new TH.CircleGeometry(Math.max(.02,rad(x,0)),S);const sh=new TH.Shape();sh.moveTo(-Bu,-Hu);sh.lineTo(Bu,-Hu);sh.lineTo(Bu,Hu);sh.lineTo(-Bu,Hu);return new TH.ShapeGeometry(sh)};
+ const body=(a,b,m,dy)=>{const xs=xsOf(a,b),pos=[],col=[],uv=[],idx=[],M=angs.length;
+  xs.forEach(x=>{for(let j=0;j<M;j++){const ph=angs[j],r=Math.max(.02,rad(x,ph)),k2=tint(x,ph);pos.push(r*Math.cos(ph),yOf(x)+dy,r*Math.sin(ph));col.push(k2.r,k2.g,k2.b);uv.push(ph/(2*Math.PI)*4,x/p.L*40)}});
+  for(let i=0;i<xs.length-1;i++)for(let j=0;j<M-1;j++){const q=i*M+j,w=q+M;idx.push(q,q+1,w,w,q+1,w+1)}
+  const bg=new TH.BufferGeometry();bg.setAttribute('position',new TH.Float32BufferAttribute(pos,3));bg.setAttribute('color',new TH.Float32BufferAttribute(col,3));bg.setAttribute('uv',new TH.Float32BufferAttribute(uv,2));bg.setIndex(idx);bg.computeVertexNormals();g.add(new TH.Mesh(bg,m));
+  for(const x of[a,b]){const dk=new TH.Mesh(capG(x),new TH.MeshStandardMaterial({color:0xc4c8ca,roughness:.95,side:TH.DoubleSide,transparent:m.transparent,opacity:m.opacity,depthWrite:false}));dk.rotation.x=-Math.PI/2;dk.position.y=yOf(x)+dy;g.add(dk)}};
  const brk=d==='broken'&&has;
+ const gr=new TH.Mesh(new TH.RingGeometry(R0*1.01,9,64),new TH.MeshStandardMaterial({color:0x8a7357,roughness:1,side:TH.DoubleSide}));gr.rotation.x=-Math.PI/2;gr.position.y=yT+.006;g.add(gr);
  if(brk){body(0,x0,mat(op),0);body(x0,p.L,mat(.35),-.8);const dk=new TH.Mesh(new TH.RingGeometry(R0*.05,R0*1.08,64),new TH.MeshStandardMaterial({color:0xc83d46,side:TH.DoubleSide,transparent:true,opacity:.85}));dk.rotation.x=-Math.PI/2;dk.position.y=yOf(x0)-.4;g.add(dk)}else body(0,p.L,mat(op),0);
+ /* reinforcement */
+ const rb=calcRebar(p,c);
+ if(rb&&rb.ok&&$('vRb').value==='1'){const cm=v=>v*uc,rm=v=>v*uc*ex,sm=new TH.MeshStandardMaterial({color:0x8a5a3c,metalness:.55,roughness:.45}),tm=new TH.MeshStandardMaterial({color:0x66737c,metalness:.5,roughness:.5}),
+   rbv=Math.max(.012,rm(rb.pm/2)),rtv=Math.max(.008,rm(rb.pt/2)),bx=rm(rb.bB/2),by=rm(rb.bH/2),n=rb.n,pts=[],m4=new TH.Matrix4(),qq=new TH.Quaternion(),one=new TH.Vector3(1,1,1);
+   const rp=s=>{if(s<2*bx)return[-bx+s,-by];s-=2*bx;if(s<2*by)return[bx,-by+s];s-=2*by;if(s<2*bx)return[bx-s,by];s-=2*bx;return[-bx,by-s]};
+   for(let i=0;i<n;i++)pts.push(rect?rp(4*(bx+by)*i/n):[bx*Math.cos(2*Math.PI*i/n),bx*Math.sin(2*Math.PI*i/n)]);
+   const addBars=(a,b,dy)=>{if(b<=a)return;const im=new TH.InstancedMesh(new TH.CylinderGeometry(rbv,rbv,cm(b-a),8),sm,n);pts.forEach((q,i)=>{m4.makeTranslation(q[0],yOf((a+b)/2)+dy,q[1]);im.setMatrixAt(i,m4)});g.add(im)};
+   const sx=rm(rb.sB/2),sz=rm(rb.sH/2);
+   const addTies=(a,b,dy)=>{if(b<=a)return;if(rb.tt==='spiral'){const T=(b-a)/rb.sp,st=Math.min(4000,Math.ceil(T*24)),pp=[];for(let i=0;i<=st;i++){const t=i/st,an=t*T*2*Math.PI;pp.push(new TH.Vector3(sx*Math.cos(an),yOf(a+t*(b-a))+dy,sx*Math.sin(an)))}g.add(new TH.Mesh(new TH.TubeGeometry(new TH.CatmullRomCurve3(pp),st,rtv,5),tm));return}
+    const stp=Math.max(rb.sp,(b-a)/599),cnt=Math.floor((b-a)/stp)+1;
+    if(!rect){const im=new TH.InstancedMesh(new TH.TorusGeometry(sx,rtv,5,48),tm,cnt);qq.setFromEuler(new TH.Euler(Math.PI/2,0,0));for(let i=0;i<cnt;i++){m4.compose(new TH.Vector3(0,yOf(a+i*stp)+dy,0),qq,one);im.setMatrixAt(i,m4)}g.add(im)}
+    else{const im=new TH.InstancedMesh(new TH.BoxGeometry(1,1,1),tm,cnt*4);qq.identity();for(let i=0;i<cnt;i++){const y=yOf(a+i*stp)+dy;[[0,-sz,2*sx,2*rtv],[0,sz,2*sx,2*rtv],[-sx,0,2*rtv,2*sz],[sx,0,2*rtv,2*sz]].forEach((e,k)=>{m4.compose(new TH.Vector3(e[0],y,e[1]),qq,new TH.Vector3(e[2],2*rtv,e[3]===2*rtv&&k<2?2*rtv:e[3]));im.setMatrixAt(i*4+k,m4)})}g.add(im)}};
+   if(brk&&x0<rb.Lr){addBars(0,x0,0);addBars(x0,rb.Lr,-.8);addTies(0,x0,0);addTies(x0,rb.Lr,-.8)}else{addBars(0,rb.Lr,0);addTies(0,rb.Lr,0)}}
  if(d==='void'&&has){const rx=Math.max(.03,(ge.vd/2)*uc*ex),ry=Math.max(.03,(ge.vd/2)*uc),v=new TH.Mesh(new TH.SphereGeometry(1,40,28),new TH.MeshStandardMaterial({color:0x16222b,roughness:.5,transparent:true,opacity:.95}));v.scale.set(rx,ry,rx);v.position.copy(pt((ge.vo||0)*uc*ex,A,x0));v.renderOrder=2;g.add(v)}
  const dirA=(d==='crack'||d==='void'||(d==='necking'&&ge.nk==='one'))?A:0;
  if(has){const ring=new TH.Mesh(new TH.TorusGeometry(R0*Math.max(1,sq)+.03,Math.max(.012,R0*.03),8,72),new TH.MeshStandardMaterial({color:COL[d],emissive:COL[d],emissiveIntensity:.25}));ring.rotation.x=Math.PI/2;ring.position.y=yOf(x0)-(brk?.4:0);g.add(ring);
@@ -265,24 +416,110 @@ function build3d(){if(!three)return;const{TH,sc}=three,p=piles[sel];
  for(const dg of[0,90,180,270]){const a=dg*Math.PI/180,e=pt(R0+1.2,a,0);e.y=yT+.05;g.add(new TH.Line(new TH.BufferGeometry().setFromPoints([new TH.Vector3(0,yT+.05,0),e]),new TH.LineBasicMaterial({color:0x7a8f99})));const l=label(TH,dg+'°',90);l.position.set(e.x*1.25,yT+.5,e.z*1.25);g.add(l)}
  const xs=-Math.max(4,R0+2.5);g.add(new TH.Line(new TH.BufferGeometry().setFromPoints([new TH.Vector3(xs,yT,0),new TH.Vector3(xs,yT-H,0)]),new TH.LineBasicMaterial({color:0x4d6773})));
  for(let i=0;i<=5;i++){const y=yT-i*H/5,tk=new TH.Mesh(new TH.BoxGeometry(.6,.05,.05),new TH.MeshBasicMaterial({color:0x4d6773}));tk.position.set(xs,y,0);g.add(tk);const l=label(TH,fmt(p.L*i/5*U(),unit==='m'?2:0)+' '+unit);l.position.set(xs-2.6,y,0);g.add(l)}
- $('vl').innerHTML='<b>'+esc(p.id)+' · '+esc(t(d))+'</b><br>'+(has?'x_d = '+fmt(p.depth*U(),2)+' '+unit+' · β = '+fmt(c.k,3):'β = 1');
+ if(hs){const pl=new TH.Plane(new TH.Vector3(0,0,-1),0);g.traverse(o=>{if(o.material&&!o.isSprite&&!o.isLine)o.material.clippingPlanes=[pl]})}
+ $('vl').innerHTML='<b>'+esc(p.id)+' · '+esc(t(d))+(rect?' ▭':' ◯')+'</b><br>'+(has?'x_d = '+fmt(p.depth*U(),2)+' '+unit+' · β = '+fmt(c.k,3):'β = 1')+(rb&&rb.ok?'<br>ρ = '+fmt(rb.rho,2)+'% · '+rb.n+'Ø'+diaS(rb.pmm):'');
  $('lvlv').textContent=fmt(+$('lvl').value/1000*p.L*U(),2)+' '+unit;three.draw()}
 function setLevel(){if(!three)return;const p=piles[sel];if(!p||!(p.L>0))return;const x=+$('lvl').value/1000*p.L,y=11-x*22/p.L,dy=y-three.ct.target.y;three.ct.target.y=y;three.cam.position.y+=dy;three.ct.update();$('lvlv').textContent=fmt(x*U(),2)+' '+unit;three.draw()}
 function closeUp(){const f=three&&three.focus;if(!f)return;const{cam,ct}=three;ct.target.copy(f.target);cam.position.copy(f.target).addScaledVector(f.dir,f.dist);$('lvl').value=Math.round(f.x/piles[sel].L*1000);ct.update();$('lvlv').textContent=fmt(f.x*U(),2)+' '+unit;three.draw()}
 function resetView(){if(!three)return;three.cam.position.set(26,12,30);three.ct.target.set(0,0,0);$('lvl').value=500;three.ct.update();build3d()}
-$('lvl').oninput=setLevel;$('vOp').onchange=build3d;$('exg').oninput=build3d;$('bClose').onclick=closeUp;$('bReset').onclick=resetView;
+$('lvl').oninput=setLevel;$('vOp').onchange=build3d;$('vRb').onchange=build3d;$('vSec').onchange=build3d;$('exg').oninput=build3d;$('bClose').onclick=closeUp;$('bReset').onclick=resetView;
+
+/* ---------- persistence, status report, PDF save/restore ---------- */
+const KEY='sebtain_pit_state_v1',EMPTYREP=()=>({no:'',date:'',proj:'',std:'',eq:'',conc:''});let persistT=null;
+function camState(){return three?{p:three.cam.position.toArray(),t:three.ct.target.toArray()}:savedCam}
+function stateObj(){return{app:'sebtain-pit',v:1,loaded,piles,sel,rep,logs,lang,unit,view:{lvl:$('lvl').value,vOp:$('vOp').value,exg:$('exg').value,vRb:$('vRb').value,vSec:$('vSec').value,cam:camState()}}}
+function persistNow(){try{if(loaded)localStorage.setItem(KEY,JSON.stringify(stateObj()));else localStorage.removeItem(KEY)}catch(e){}}
+function persist(){clearTimeout(persistT);persistT=setTimeout(persistNow,120)}
+addEventListener('pagehide',persistNow);addEventListener('beforeunload',persistNow);
+function applyState(o,opt){loaded=true;piles=Array.isArray(o.piles)?o.piles:[];sel=Math.min(+o.sel||0,Math.max(0,piles.length-1));rep=Object.assign(EMPTYREP(),o.rep);logs=Array.isArray(o.logs)?o.logs:[];
+ if(opt&&opt.ui){if(o.lang){lang=o.lang;$('selLang').value=lang}if(o.unit){unit=o.unit;$('selUnit').value=unit}const v=o.view||{};['lvl','vOp','exg','vRb','vSec'].forEach(k=>{if(v[k]!=null)$(k).value=v[k]});savedCam=v.cam||null}
+ i18n();refresh()}
+function clearPileForm(){document.querySelectorAll('#s3 .grid input,#s3 .grid select,#fShape,#fTt').forEach(e=>{if(/^r[A-Z]/.test(e.id))return;if(e.tagName==='SELECT')e.selectedIndex=-1;else e.value=''})}
+function clearAll(){piles=[];sel=0;rep=EMPTYREP();logs=[];loaded=false;savedCam=null;$('banner').innerHTML='';$('pdfFile').value='';
+ $('lvl').value=500;$('vOp').value='0';$('exg').value=1;$('vRb').value='1';$('vSec').value='0';if(three){three.cam.position.set(26,12,30);three.ct.target.set(0,0,0);three.ct.update()}
+ refresh();persistNow();scrollTo({top:0,behavior:'smooth'})}
+/* status report */
+function statusData(){const req=[],rb=[];piles.forEach((p,i)=>{const g=gaps(p),r=g.filter(k=>['fL','fD','fC','fDepth'].includes(k)),q=g.filter(k=>['fLr','fPm','fPt','fSp'].includes(k));if(r.length)req.push({i,id:p.id,k:r});if(q.length)rb.push({i,id:p.id,k:q})});
+ return{req,rb,noRb:piles.length>0&&piles.every(p=>!(p.Lr>0||p.pm>0||p.pt>0||p.sp>0)),repMiss:[['no','rNo'],['date','rDate'],['proj','rProj'],['std','rStd'],['eq','rEq'],['conc','rConc']].filter(([k])=>!rep[k]).map(([,l])=>t(l))}}
+function renderStatus(){const el=$('status');if(!loaded){el.innerHTML='';return}const s=statusData(),li=a=>'<ul>'+a.map(r=>`<li><button type="button" class="lnk" data-i="${r.i}">${esc(r.id)}</button>: ${esc(r.k.map(k=>t(k)).join('، '))}</li>`).join('')+'</ul>';let h='';
+ if(!piles.length)h+=`<div class="banner er">${esc(t('stNoP'))}</div>`;
+ else if(s.req.length)h+=`<div class="banner wr"><b>${esc(t('stBad'))}</b>${li(s.req)}</div>`;
+ else h+=`<div class="banner ok">${esc(t('stOk'))}</div>`;
+ if(s.rb.length)h+=`<div class="banner wr"><b>${esc(t('stRbPart'))}</b>${li(s.rb)}</div>`;else if(s.noRb)h+=`<div class="banner wr">${esc(t('stRb'))}</div>`;
+ if(s.repMiss.length)h+=`<p class="note">${esc(t('stRep')+s.repMiss.join('، '))}</p>`;
+ el.innerHTML='<h3 style="margin-top:0">'+esc(t('stTitle'))+'</h3>'+h;el.querySelectorAll('.lnk').forEach(b=>b.onclick=()=>{pick(+b.dataset.i);$('s3').scrollIntoView({behavior:'smooth'})})}
+/* mandatory PDF save */
+const hasAnalysis=()=>loaded&&(piles.length>0||Object.values(rep).some(Boolean));
+function dlg(){return new Promise(res=>{$('dlgT').textContent=t('dlgT');$('dlgP').textContent=t('dlgP');$('dlgOk').textContent=t('dlgOk');$('dlgNo').textContent=t('dlgNo');$('dlg').hidden=false;$('dlgOk').focus();const done=v=>{$('dlg').hidden=true;res(v)};$('dlgOk').onclick=()=>done(true);$('dlgNo').onclick=()=>done(false)})}
+async function guardSave(){if(!hasAnalysis())return true;if(!(await dlg()))return false;try{await savePdf();return true}catch(e){console.error(e);toast(t('pdfFail')+(e&&e.message||e));return false}}
+const pdfName=()=>'PIT_'+(rep.no||'report').replace(/[^\w-]/g,'_')+'_'+new Date().toISOString().slice(0,10).replace(/-/g,'')+'.pdf';
+async function savePdf(){toast(t('pdfWork'));const b=await buildPdf();dl(pdfName(),b);toast('✔ '+t('pdfSaved'))}
+function extractState(buf){try{const s=new TextDecoder('latin1').decode(new Uint8Array(buf)),a=s.indexOf('SEBTAIN_PIT_BEGIN');if(a<0)return null;const b=s.indexOf('SEBTAIN_PIT_END',a);if(b<0)return null;const j=JSON.parse(decodeURIComponent(escape(atob(s.slice(a+17,b).replace(/\s+/g,'')))));return j&&j.app==='sebtain-pit'?j:null}catch(e){return null}}
+const loadImg=src=>new Promise(r=>{const i=new Image();i.onload=()=>r(i);i.onerror=()=>r(null);i.src=src});
+const b64u=u=>{const b=atob(u.split(',')[1]),a=new Uint8Array(b.length);for(let i=0;i<b.length;i++)a[i]=b.charCodeAt(i);return a};
+function snapAll(){if(!three)return piles.map(()=>null);const keep=sel,out=[];piles.forEach((p,i)=>{sel=i;build3d();three.draw();out.push(three.r.domElement.toDataURL('image/png'))});sel=keep;build3d();return out}
+function pdfBuild(jp,W,H,payload){const enc=new TextEncoder(),ch=[],ofs=[];let n=0;const P=x=>{const b=typeof x==='string'?enc.encode(x):x;ch.push(b);n+=b.length},obj=(id,fn)=>{ofs[id]=n;P(id+' 0 obj\n');fn();P('\nendobj\n')};
+ P('%PDF-1.4\n');P(new Uint8Array([37,226,227,207,211,10]));const np=jp.length,N=3+np*3,pl=enc.encode('SEBTAIN_PIT_BEGIN'+payload+'SEBTAIN_PIT_END');
+ obj(1,()=>P('<</Type/Catalog/Pages 2 0 R/SebtainData 3 0 R>>'));obj(2,()=>P('<</Type/Pages/Count '+np+'/Kids['+jp.map((_,i)=>(4+i*3)+' 0 R').join(' ')+']>>'));
+ obj(3,()=>{P('<</Length '+pl.length+'>>\nstream\n');P(pl);P('\nendstream')});
+ jp.forEach((j,i)=>{const b=4+i*3,cs='q 842 0 0 595 0 0 cm /Im0 Do Q';obj(b,()=>P('<</Type/Page/Parent 2 0 R/MediaBox[0 0 842 595]/Resources<</XObject<</Im0 '+(b+2)+' 0 R>>>>/Contents '+(b+1)+' 0 R>>'));
+  obj(b+1,()=>P('<</Length '+cs.length+'>>\nstream\n'+cs+'\nendstream'));obj(b+2,()=>{P('<</Type/XObject/Subtype/Image/Width '+W+'/Height '+H+'/ColorSpace/DeviceRGB/BitsPerComponent 8/Filter/DCTDecode/Length '+j.length+'>>\nstream\n');P(j);P('\nendstream')})});
+ const x0=n;P('xref\n0 '+(N+1)+'\n0000000000 65535 f \n');for(let i=1;i<=N;i++)P(String(ofs[i]).padStart(10,'0')+' 00000 n \n');P('trailer\n<</Size '+(N+1)+'/Root 1 0 R>>\nstartxref\n'+x0+'\n%%EOF\n');return new Blob(ch,{type:'application/pdf'})}
+async function renderPages(snaps){const W=1754,H=1240,M=48,rtl=lang==='ar',FF='Cairo,"Segoe UI",Tahoma,Arial,sans-serif',pages=[],f=U();
+ try{await document.fonts.load('bold 22px Cairo');await document.fonts.load('22px Cairo')}catch(e){}
+ const[iCo,iCoN,iAb,iAbN]=await Promise.all([IMG.co,IMG.coName,IMG.ab,IMG.abName].map(loadImg));let x,y;
+ const T=(c,s,px,py,o)=>{o=o||{};let sz=o.s||22;const fo=z=>(o.b?'bold ':'')+z+'px '+FF;c.font=fo(sz);c.fillStyle=o.c||'#1f2d35';c.textAlign=o.a||'center';c.textBaseline='middle';while(o.w&&c.measureText(s).width>o.w&&sz>9){sz--;c.font=fo(sz)}c.fillText(s,px,py)};
+ const brand=(c,a,b,cx)=>{if(a){const h=72,w=a.width/a.height*h;c.drawImage(a,cx-w/2,M,w,h)}if(b){const h=26,w=b.width/b.height*h;c.drawImage(b,cx-w/2,M+80,w,h)}};
+ const page=(sub)=>{const c=document.createElement('canvas');c.width=W;c.height=H;const q=c.getContext('2d');q.fillStyle='#fff';q.fillRect(0,0,W,H);q.direction=rtl?'rtl':'ltr';pages.push(c);x=q;
+  brand(q,iCo,iCoN,rtl?W-M-170:M+170);brand(q,iAb,iAbN,rtl?M+170:W-M-170);T(q,t('ttl'),W/2,M+38,{b:1,s:34,w:900});if(sub)T(q,sub,W/2,M+86,{s:22,c:'#5f727d',w:900});
+  q.strokeStyle='#c59869';q.lineWidth=3;q.beginPath();q.moveTo(M,170);q.lineTo(W-M,170);q.stroke();y=192;return q};
+ const tbl=(head,rows,ws,o)=>{o=o||{};const rh=o.rh||36,X0=o.x0==null?M:o.x0,TW=o.tw||W-2*M,sum=ws.reduce((a,b)=>a+b,0),cw=ws.map(w=>w/sum*TW),cx=i=>{const off=cw.slice(0,i).reduce((a,b)=>a+b,0);return rtl?X0+TW-off-cw[i]:X0+off};
+  const row=(cells,hd)=>{cells.forEach((cell,i)=>{const lb=o.lab&&o.lab[i],px=cx(i);x.fillStyle=hd?'#e9eef1':lb?'#f3f7f8':'#fff';x.fillRect(px,y,cw[i],rh);x.strokeStyle='#c6d3d8';x.lineWidth=1;x.strokeRect(px,y,cw[i],rh);T(x,String(cell),px+cw[i]/2,y+rh/2,{b:hd||lb,s:hd?18:19,w:cw[i]-10})});y+=rh};
+  if(head)row(head,true);rows.forEach(r=>{if(y+rh>H-60){page(o.sub);if(head)row(head,true)}row(r,false)});y+=o.gap==null?18:o.gap};
+ const sec=s=>{T(x,s,rtl?W-M:M,y+14,{b:1,s:24,a:rtl?'right':'left',c:'#4f6573'});y+=36};
+ page((rep.no?t('rNo')+': '+rep.no:'')+(rep.date?'   ·   '+t('rDate')+': '+rep.date:''));
+ tbl(null,[[t('rNo'),rep.no||'—',t('rDate'),rep.date||'—'],[t('rProj'),rep.proj||'—',t('rStd'),rep.std||'—'],[t('rEq'),rep.eq||'—',t('rConc'),rep.conc||'—']],[1.2,2.4,1.2,2.4],{lab:[1,0,1,0]});
+ {const s=statusData(),L=[];if(!piles.length)L.push([t('stNoP'),'#b3303a']);else if(s.req.length){L.push([t('stBad'),'#a5651a']);s.req.forEach(r=>L.push(['   '+r.id+': '+r.k.map(k=>t(k)).join('، '),'#a5651a']))}else L.push([t('stOk'),'#2f4552']);
+  if(s.rb.length){L.push([t('stRbPart'),'#a5651a']);s.rb.forEach(r=>L.push(['   '+r.id+': '+r.k.map(k=>t(k)).join('، '),'#a5651a']))}else if(s.noRb)L.push([t('stRb'),'#a5651a']);
+  sec(t('stTitle'));L.forEach(([a,c])=>{T(x,a,rtl?W-M:M,y+12,{s:20,a:rtl?'right':'left',c,w:W-2*M});y+=28});y+=12}
+ if(piles.length){sec(t('s4'));
+  const hd=[t('fId'),t('fDef'),'L ('+unit+')','D ('+unit+')','c (m/s)','t_b (ms)','t_d (ms)','β','ΔA %','D_def ('+unit+')','x_d ('+unit+')',t('fCls')],
+  rows=piles.map(p=>{const c=calc(p);return[p.id,t(p.defect),fmt(p.L*f),fmt(p.D*f),fmt(p.c,0),fmt(c.tb,3),fmt(c.td,3),c.def?fmt(c.k,3)+(c.ak?'†':''):'1',c.def?fmt(c.dA,1)+(c.ak?'†':''):'0',c.def?fmt(c.Dd*f)+(c.ak?'†':''):'—',fmt(p.depth==null?null:p.depth*f),p.cls||'—']});
+  tbl(hd,rows,[1,1.5,1,1,1,1,1,1,1,1.2,1,1.6],{sub:''});
+  const rr=piles.map(p=>{const c=calc(p),r=calcRebar(p,c);return r&&[p.id,r.n+(r.an?'†':'')+'Ø'+diaS(r.pmm),fmt(r.As,1),fmt(r.rho,2),r.ok?fmt(r.cs*10,0):'—','Ø'+diaS(r.ptm)+'@'+fmt(r.sp*f,1),r.ok?fmt(r.nt,0):'—',r.ok?fmt(r.kg,0):'—',fmt(r.cv*f,1)+(r.ac?'†':''),r.w.length?r.w.map(w=>t(w)).join('; '):'✔']}).filter(Boolean);
+  if(rr.length){if(y>H-220)page();sec(t('sR'));tbl([t('fId'),'n × Ø_m','A_s (cm²)','ρ (%)','s_clear (mm)',t('fTt'),'N_ties','kg',t('fCv'),t('cChk')],rr,[.8,1.5,1,.8,1,1.9,.8,.8,1,3])}
+  T(x,t('noteRes'),rtl?W-M:M,y+10,{s:15,a:rtl?'right':'left',c:'#5f727d',w:W-2*M})}
+ piles.forEach((p,i)=>{page(p.id+' · '+t(p.defect));const sn=snaps[i];let iy=y;
+  const c=calc(p),r=calcRebar(p,c),DW=520,IW=W-2*M-DW-30,ix=rtl?W-M-IW:M,dx=rtl?M:W-M-DW;
+  const kv=[[t('fId'),p.id],[t('fDef'),t(p.defect)],[t('fCls'),p.cls||'—'],['L ('+unit+')',fmt(p.L*f)],['D ('+unit+')',fmt(p.D*f)],['c (m/s)',fmt(p.c,0)],['t_b (ms)',fmt(c.tb,3)],['x_d ('+unit+')',fmt(p.depth==null?null:p.depth*f)],['t_d (ms)',fmt(c.td,3)],['β',c.def?fmt(c.k,3)+(c.ak?' †':''):'1'],['ΔA %',c.def?fmt(c.dA,1)+(c.ak?' †':''):'0'],['D_def ('+unit+')',c.def?fmt(c.Dd*f)+(c.ak?' †':''):'—']];
+  if(r&&r.ok)kv.push(['n × Ø_m',r.n+' Ø'+diaS(r.pmm)],['A_s (cm²) / ρ %',fmt(r.As,1)+' / '+fmt(r.rho,2)],['s_clear (mm)',fmt(r.cs*10,0)],[t('fTt'),'Ø'+diaS(r.ptm)+' @ '+fmt(r.sp*f,1)+' '+unit],['N_ties / kg',fmt(r.nt,0)+' / '+fmt(r.kg,0)],[t('cChk'),r.w.length?r.w.map(w=>t(w)).join('; '):'✔']);
+  tbl(null,kv,[1.1,1.6],{x0:dx,tw:DW,lab:[1,0],rh:38});
+  });
+ /* draw snapshots after layout (async image decode) */
+ const ims=await Promise.all(snaps.map(s=>s?loadImg(s):null));
+ const base=pages.length-piles.length;ims.forEach((im,i)=>{if(!im)return;const c=pages[base+i].getContext('2d'),DW=520,IW=W-2*M-DW-30,ix=rtl?W-M-IW:M,iy=192,ph=Math.round(IW*.52),sc=Math.min(IW/im.width,ph/im.height),w=im.width*sc,h=im.height*sc;c.fillStyle='#eef3f5';c.fillRect(ix,iy,IW,ph);c.drawImage(im,ix+(IW-w)/2,iy+(ph-h)/2,w,h);c.strokeStyle='#c6d3d8';c.strokeRect(ix,iy,IW,ph)});
+ pages.forEach((c,i)=>{const q=c.getContext('2d');q.direction=rtl?'rtl':'ltr';T(q,t('ft'),W/2,H-26,{s:16,c:'#5f727d'});q.direction='ltr';T(q,(i+1)+' / '+pages.length,W-M,H-26,{s:16,c:'#5f727d',a:'right'})});
+ return{pages,W,H}}
+async function buildPdf(){const snaps=snapAll(),r=await renderPages(snaps),jp=r.pages.map(c=>b64u(c.toDataURL('image/jpeg',.9))),payload=btoa(unescape(encodeURIComponent(JSON.stringify(stateObj()))));return pdfBuild(jp,r.W,r.H,payload)}
 /* ---------- events ---------- */
-$('pdfFile').addEventListener('change',async e=>{const f=e.target.files?.[0];if(!f)return;banner('wr',esc(t('mLoad')));
- try{const x=await readPdf(f);if(!x.text||x.text.length<30){banner('er',esc(t('mNoText')));return}
-  const r=parseReport(x.text,x.raw);rep={no:r.rep.no||'',date:r.rep.date||'',proj:r.rep.proj||'',std:r.rep.std||'',eq:r.rep.eq||'',conc:r.rep.conc||''};logs=r.log;
+$('pdfFile').addEventListener('change',async e=>{const f=e.target.files?.[0];if(!f)return;if(!(await guardSave())){e.target.value='';return}banner('wr',esc(t('mLoad')));
+ try{const st=extractState(await f.arrayBuffer());if(st){applyState(st,{ui:false});banner('ok','✔ '+esc(t('mRestored')));toast('✔ '+t('mRestored'));$('s3').scrollIntoView({behavior:'smooth'});return}const x=await readPdf(f);if(!x.text||x.text.length<30){banner('er',esc(t('mNoText')));return}
+  const r=parseReport(x.text,x.raw);rep={no:r.rep.no||'',date:r.rep.date||'',proj:r.rep.proj||'',std:r.rep.std||'',eq:r.rep.eq||'',conc:r.rep.conc||''};logs=r.log;loaded=true;
   const nf=Object.values(r.rep).filter(Boolean).length;
   if(!r.piles.length){banner('wr','✔ '+esc((lang==='ar'?'تم تحميل الملف: ':'File loaded: ')+f.name+' ('+x.pages+')')+'<br>'+esc(t('mNoP')));refresh();return}
   piles=r.piles;sel=0;refresh();
   const msg=lang==='ar'?`تم تحميل الملف بنجاح: ${f.name} · ${x.pages} صفحات · ${piles.length} ركائز · ${nf}/6 من بيانات التقرير. راجع القيم أدناه قبل الاعتماد.`:`File loaded successfully: ${f.name} · ${x.pages} pages · ${piles.length} piles · ${nf}/6 report fields. Review the values below before use.`;
   banner('ok','✔ '+esc(msg));toast('✔ '+msg);$('s2').scrollIntoView({behavior:'smooth'})}
  catch(err){console.error(err);banner('er',esc(t('mFail')+(err?.message||err)))}finally{e.target.value=''}});
+$('vPrev').onclick=()=>pick(sel-1);$('vNext').onclick=()=>pick(sel+1);
+$('viewer').addEventListener('keydown',e=>{const rtl=document.documentElement.dir==='rtl',nx=rtl?'ArrowLeft':'ArrowRight',pv=rtl?'ArrowRight':'ArrowLeft';if(e.key===nx){pick(sel+1);e.preventDefault()}else if(e.key===pv){pick(sel-1);e.preventDefault()}});
+let apT=null;const sched=()=>{clearTimeout(apT);apT=setTimeout(applyForm,80)};
+document.querySelectorAll('#s3 .grid input,#s3 .grid select,#fShape,#fTt').forEach(e=>{if(/^r[A-Z]/.test(e.id))return;e.addEventListener('input',sched);e.addEventListener('change',()=>{clearTimeout(apT);applyForm()})});
+['rNo','rDate','rProj','rStd','rEq','rConc'].forEach(id=>$(id).addEventListener('input',()=>{rep={no:$('rNo').value,date:$('rDate').value,proj:$('rProj').value,std:$('rStd').value,eq:$('rEq').value,conc:$('rConc').value};renderStatus();persist()}));
+document.querySelectorAll('#s5 .vc input,#s5 .vc select').forEach(e=>{e.addEventListener('input',persist);e.addEventListener('change',persist)});
+$('bNew').onclick=async()=>{if(await guardSave())clearAll()};$('bPdf').onclick=()=>savePdf().catch(e=>{console.error(e);toast(t('pdfFail')+(e&&e.message||e))});
 $('bSave').onclick=()=>{piles[sel]=readForm();refresh();toast(t('mSave'))};
-$('bAdd').onclick=()=>{piles.push({id:'P-'+String(piles.length+1).padStart(2,'0'),L:2500,D:100,c:4000,tbm:null,defect:'intact',depth:null,ext:null,R:null,dA:null,cls:''});sel=piles.length-1;refresh()};
+$('bAdd').onclick=()=>{piles.push({id:'P-'+String(piles.length+1).padStart(2,'0'),L:0,D:0,c:0,tbm:null,defect:'intact',depth:null,ext:null,R:null,dA:null,cls:'',shape:'round'});sel=piles.length-1;refresh()};
 $('bDel').onclick=()=>{if(piles.length){piles.splice(sel,1);refresh()}};
 ['rNo','rDate','rProj','rStd','rEq','rConc'].forEach(id=>$(id).onchange=()=>{rep={no:$('rNo').value,date:$('rDate').value,proj:$('rProj').value,std:$('rStd').value,eq:$('rEq').value,conc:$('rConc').value}});
 $('selLang').onchange=e=>{lang=e.target.value;i18n();refresh()};$('selUnit').onchange=e=>{unit=e.target.value;i18n();refresh()};
@@ -294,7 +531,7 @@ function printHTML(all){const list=all?piles:[piles[sel]],f=U(),sn=snap();
  const hd=[t('fId'),t('fDef'),'L ('+unit+')','D ('+unit+')','c (m/s)','t_b (ms)','t_d (ms)','β','ΔA %','D_def ('+unit+')','x_d ('+unit+')',t('fCls')].map(x=>`<th>${esc(x)}</th>`).join('');
  return`<div class="ph"><div class="pb"><img class="lo" src="${IMG.co}" alt=""><img class="ln" src="${IMG.coName}" alt=""></div><div style="flex:1;text-align:center"><h2 style="margin:0">${esc(t('ttl'))}</h2></div><div class="pb"><img class="lo" src="${IMG.ab}" alt=""><img class="ln" src="${IMG.abName}" alt=""></div></div>
  <table><tr><th>${esc(t('rNo'))}</th><td>${esc(rep.no)}</td><th>${esc(t('rDate'))}</th><td>${esc(rep.date)}</td></tr><tr><th>${esc(t('rProj'))}</th><td>${esc(rep.proj)}</td><th>${esc(t('rStd'))}</th><td>${esc(rep.std)}</td></tr><tr><th>${esc(t('rEq'))}</th><td>${esc(rep.eq)}</td><th>${esc(t('rConc'))}</th><td>${esc(rep.conc)}</td></tr></table>
- <h3>${esc(t('s4'))}</h3><table><thead><tr>${hd}</tr></thead><tbody>${rows}</tbody></table>${sn?`<img class="sn" src="${sn}" alt="3D">`:''}<p>${esc(t('noteRes'))}</p>`}
+ <h3>${esc(t('s4'))}</h3><table><thead><tr>${hd}</tr></thead><tbody>${rows}</tbody></table>${geoTable()}${rebTable()}${sn?`<img class="sn" src="${sn}" alt="3D">`:''}<p>${esc(t('noteRes'))}</p>`}
 $('bExp').onclick=()=>{const m=$('selExp').value,base='pile_'+(rep.no||'report').replace(/[^\w-]/g,'_');
  if(m==='0'||m==='1'){$('pa').innerHTML=printHTML(m==='0');setTimeout(()=>window.print(),150)}
  else if(m==='2'){const s=snap();if(!s){toast(t('mNo3d'));return}fetch(s).then(r=>r.blob()).then(b=>dl(piles[sel].id+'_3d.png',b))}
@@ -303,7 +540,8 @@ $('bExp').onclick=()=>{const m=$('selExp').value,base='pile_'+(rep.no||'report')
   dl(base+'.csv',new Blob(['\ufeff'+L.join('\n')],{type:'text/csv'}))}
  else dl(base+'.json',new Blob([JSON.stringify({company:'شركة السبطين الهندسية الإنشائية',report:rep,piles:piles.map(p=>({...p,calc:calc(p)}))},null,1)],{type:'application/json'}))};
 /* ---------- start ---------- */
-piles=SAMPLE;rep={no:'PIT-2026-084',date:'2026-12-13',proj:'',std:'ASTM D5882 / JGJ 106-2014',eq:'',conc:''};logs=['ℹ نموذج توضيحي · sample data'];
-i18n();refresh();init3d();
+let st0=null;try{st0=JSON.parse(localStorage.getItem(KEY)||'null')}catch(e){}
+if(st0&&st0.app==='sebtain-pit'&&st0.loaded)applyState(st0,{ui:true});else{i18n();refresh()}
+init3d();
 </script>
 </body></html>
